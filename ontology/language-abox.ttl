@@ -1,0 +1,64 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xforms#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XForms 1.1 examples"@en ;
+    rdfs:comment "Examples for the language module. The errata individual amends the recommendation. The 20 October 2009 errata list is empty and changes no axiom."@en .
+
+xforms:recommendation a markup:Recommendation , markup:HostSpecification ;
+    cov:clauseNumber "xforms-1-1" ;
+    cov:clauseNumber "w3c-recommendation-20-october-2009" ;
+    markup:defines xforms:xformsLanguage ;
+    rdfs:label "XForms 1.1"@en ;
+    rdfs:comment "W3C Recommendation 20 October 2009. Defines the XForms language."@en .
+
+xforms:xformsLanguage a xforms:XFormsLanguage ;
+    rdfs:label "XForms 1.1 language"@en .
+
+xforms:errata a markup:Erratum ;
+    markup:amends xforms:recommendation ;
+    rdfs:label "XForms 1.1 errata"@en ;
+    rdfs:comment "The errata document of 20 October 2009. Its correction list is empty, so it changes no axiom."@en .
+
+xforms:sampleDocument a xforms:HostDocument ;
+    xforms:containsModel xforms:sampleModel ;
+    xforms:containsInstance xforms:sampleInstance ;
+    rdfs:label "sample host document"@en .
+
+xforms:sampleModel a xforms:XFormsModel ;
+    rdfs:label "sample model"@en .
+
+xforms:sampleInstance a xforms:InstanceData ;
+    rdfs:label "sample instance"@en .
+
+xforms:sampleInput a xforms:Input ;
+    rdfs:label "sample input"@en .
+
+xforms:sampleBindElement a xforms:BindElement ;
+    xforms:statesBind xforms:sampleBind ;
+    rdfs:label "sample bind element"@en .
+
+xforms:sampleBind a xforms:Bind ;
+    gufo:mediates xforms:sampleInstance , xforms:sampleInput ;
+    rdfs:label "sample bind"@en .
+
+xforms:sampleSetvalue a xforms:SetvalueAction ;
+    rdfs:label "sample setvalue"@en .
+
+xforms:sampleExecution a xforms:ActionExecution ;
+    rdfs:label "sample action execution"@en .
+
+xforms:sampleSubmission a xforms:PostSubmission ;
+    rdfs:label "sample post submission"@en .
+
+xforms:sampleSubmitRun a xforms:SubmissionRun ;
+    rdfs:label "sample submission activity"@en .
+
+xforms:sampleProcessor a xforms:ModelConformance ;
+    rdfs:label "sample model processor"@en .

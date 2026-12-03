@@ -1,0 +1,49 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XForms 1.1 Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, XPath 1.0, and the XML Base module. The absence of a domain class is a check of the spine files, not an open-world question."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xforms#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xforms#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-imports-xpath> a cq:Question ;
+    cq:id "imports-xpath" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xforms#> owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-imports-xmlbase> a cq:Question ;
+    cq:id "imports-xmlbase" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xforms#> owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri> }
+        """ .

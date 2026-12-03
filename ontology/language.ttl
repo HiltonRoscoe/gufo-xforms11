@@ -1,0 +1,1339 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md.
+# They are not reopened here. Particular, then stereotype, on every class.
+# This module imports the spine, which imports XPath 1.0 and XML Base.
+# It does not import XML, Namespaces, XSD, XSLT, URI, or a wave-10 sibling.
+
+<https://hiltonroscoe.com/ns/gufo/xforms#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xforms#> ;
+    dc:title "gUFO-XForms 1.1 language"@en ;
+    rdfs:comment "Phase 2 classes for XForms 1.1. The spine holds the edition and the reference rows."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+xforms:ConformanceLevel gufo:categorizes xforms:XFormsProcessor .
+xforms:XFormsDatatype gufo:categorizes xforms:XFormsAtomicValue .
+xforms:SubmissionMethod gufo:categorizes xforms:Submission .
+
+xforms:XFormsLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    cov:clauseNumber "3-1-namespace-for-xforms" ;
+    rdfs:label "XForms language"@en ;
+    skos:definition """The rule-set of XForms 1.1: its elements, attributes, datatypes, and functions."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation defines an instance of this class."""@en .
+xforms:ConformanceLevel a owl:Class , gufo:Type ;
+    cov:clauseNumber "12-4-conformance-levels" ;
+    rdfs:label "conformance level"@en ;
+    skos:definition """A level of processor behavior. This recommendation defines the model level and the full level."""@en ;
+    rdfs:comment """Higher-order type. It categorizes the processor. Its instances are the two processor classes, and each of those classes specializes the processor."""@en .
+xforms:XFormsDatatype a owl:Class , gufo:Type ;
+    cov:clauseNumber "5-datatypes" ;
+    cov:clauseNumber "5-2-xforms-datatypes" ;
+    rdfs:label "XForms datatype"@en ;
+    skos:definition """A datatype defined by this recommendation, as distinct from a schema built-in datatype."""@en ;
+    rdfs:comment """Higher-order type. It categorizes the XForms atomic value. Schema built-ins of the 2004 edition are not declared here."""@en .
+xforms:SubmissionMethod a owl:Class , gufo:Type ;
+    cov:clauseNumber "11-7-the-submission-method" ;
+    rdfs:label "submission method"@en ;
+    skos:definition """A method token on a submission: get, post, put, delete, or one of the encoded post variants."""@en ;
+    rdfs:comment """Higher-order type. It categorizes the submission. Each instance is one method class."""@en .
+xforms:XFormsFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    cov:clauseNumber "7-12-extension-functions" ;
+    rdfs:label "XForms function"@en ;
+    skos:definition """A function in the XForms function library, or a function a host adds to that library."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The named functions are individuals. A host may add further individuals. This class is not a second expression class."""@en .
+xforms:XFormsAtomicValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    cov:clauseNumber "6-2-1-atomic-datatype" ;
+    rdfs:label "XForms atomic value"@en ;
+    skos:definition """An atomic value classified by an XForms datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The datatype classes specialize this class and are instances of the datatype type."""@en .
+xforms:XFormsConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "XForms constraint"@en ;
+    skos:definition """A rule stated by a model item property or a binding. The rule is the same rule for every subject."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."""@en .
+xforms:BindingExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath:Expression ;
+    cov:clauseNumber "defn-dynamic-dependency" ;
+    cov:clauseNumber "7-4-1-model-binding-expressions-and-computed-expressions" ;
+    cov:clauseNumber "7-4-2-expressions-in-actions-and-submissions" ;
+    cov:clauseNumber "7-4-3-ui-expressions" ;
+    rdfs:label "binding expression"@en ;
+    skos:definition """An XPath 1.0 expression used as a model binding, a computed expression, a UI binding, or an expression in an action or a submission."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No axiom of xpath:Expression is false of it: evaluation still yields a node-set, a boolean, a number, or a string."""@en .
+xforms:XFormsProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    owl:disjointUnionOf ( xforms:ModelConformance xforms:FullConformance ) ;
+    cov:clauseNumber "12-conformance" ;
+    cov:clauseNumber "12-3-base-technologies-for-xforms-processors" ;
+    rdfs:label "XForms processor"@en ;
+    skos:definition """Software that implements XForms at the model level or the full level."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:Kind. Software, not a functional complex of parts, not a collection, and not a quantity. No finer gUFO class applies."""@en .
+xforms:XFormsGenerator a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    cov:clauseNumber "12-2-conforming-xforms-generators" ;
+    rdfs:label "XForms generator"@en ;
+    skos:definition """Software that produces a conforming XForms document."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:Kind. A generator is not a processor. No finer gUFO class applies."""@en .
+xforms:ModelConformance a owl:Class , gufo:SubKind, xforms:ConformanceLevel ;
+    rdfs:subClassOf xforms:XFormsProcessor ;
+    cov:clauseNumber "12-4-1-xforms-model" ;
+    rdfs:label "model conformance"@en ;
+    skos:definition """A processor that implements the model level and not the full level."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the conformance level, and a direct subclass of the processor."""@en .
+xforms:FullConformance a owl:Class , gufo:SubKind, xforms:ConformanceLevel ;
+    rdfs:subClassOf xforms:XFormsProcessor ;
+    cov:clauseNumber "conform-model-processor" ;
+    rdfs:label "full conformance"@en ;
+    skos:definition """A processor that implements the full level."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the conformance level, and a direct subclass of the processor."""@en .
+xforms:HostDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlDocument ;
+    cov:clauseNumber "2-4-multiple-forms-per-document" ;
+    cov:clauseNumber "pollsubmit" ;
+    cov:clauseNumber "12-1-conforming-xforms-documents" ;
+    rdfs:label "host document"@en ;
+    skos:definition """The document entity that contains one or more XForms models. It is not the instance data."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Identity is xmlbase:XmlDocument. Aligned with xml1:Document. Not a subclass of that class, and not a subclass of xpath:SourceDocument."""@en .
+xforms:InstanceData a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:SourceDocument,
+        xmlbase:XmlDocument ;
+    cov:clauseNumber "submit" ;
+    rdfs:label "instance data"@en ;
+    skos:definition """The XML document a form's instance tree is built from. It is not the host document and not an XPath node."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Both owner Kinds apply: the XPath source document, and the XML Base document entity. Neither owner's OWL axioms are false of instance data. Aligned with xml1:Document. Not a subclass of that Fifth Edition class."""@en .
+xforms:InstanceElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "m2" ;
+    rdfs:label "instance element"@en ;
+    skos:definition """The instance element, which holds or links to instance data. The element is not the instance data."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Identity is xmlbase:XmlElement."""@en .
+xforms:XFormsModel a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "3-3-the-xforms-core-module" ;
+    cov:clauseNumber "3-3-1-the-model-element" ;
+    rdfs:label "model"@en ;
+    skos:definition """The model element: the unit that holds instances, binds, and submissions."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Identity is xmlbase:XmlElement. Aligned with xml1:Element. Not a subclass of that Fifth Edition class."""@en .
+xforms:BindElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "3-3-4-the-bind-element" ;
+    rdfs:label "bind element"@en ;
+    skos:definition """The bind element, which states a bind relator."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. The element is not the relator."""@en .
+xforms:Bind a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "bind"@en ;
+    skos:definition """A relationship that a bind element states between instance data and the nodes and controls it connects."""@en ;
+    rdfs:comment """Particular: relator. Stereotype: gufo:Kind. It mediates endurants. The nodeset is an abstract individual, related by xforms:selectsNodeset, and is not a mediated endurant."""@en .
+xforms:Submission a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    owl:disjointUnionOf ( xforms:GetSubmission xforms:PostSubmission xforms:MultipartPostSubmission xforms:FormDataPostSubmission xforms:UrlencodedPostSubmission xforms:PutSubmission xforms:DeleteSubmission ) ;
+    cov:clauseNumber "3-3-3-the-submission-element" ;
+    cov:clauseNumber "11-the-xforms-submission-module" ;
+    cov:clauseNumber "11-1-the-submission-element" ;
+    cov:clauseNumber "11-9-submission-options" ;
+    rdfs:label "submission"@en ;
+    skos:definition """The submission element: the configuration of a resource, a method, and headers."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. The configuration is not the submission activity."""@en .
+xforms:GetSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    cov:clauseNumber "11-9-1-the-get-submission-method" ;
+    rdfs:label "get submission"@en ;
+    skos:definition """A submission whose method token is get."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:PostSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    cov:clauseNumber "11-9-2-the-post-multipart-post-form-data-post-and-urlencoded-post-submission-methods" ;
+    rdfs:label "post submission"@en ;
+    skos:definition """A submission whose method token is post."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:MultipartPostSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    rdfs:label "multipart-post submission"@en ;
+    skos:definition """A submission whose method token is multipart-post."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:FormDataPostSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    rdfs:label "form-data-post submission"@en ;
+    skos:definition """A submission whose method token is form-data-post."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:UrlencodedPostSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    rdfs:label "urlencoded-post submission"@en ;
+    skos:definition """A submission whose method token is urlencoded-post."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:PutSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    cov:clauseNumber "11-9-3-the-put-submission-method" ;
+    rdfs:label "put submission"@en ;
+    skos:definition """A submission whose method token is put."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:DeleteSubmission a owl:Class , gufo:SubKind, xforms:SubmissionMethod ;
+    rdfs:subClassOf xforms:Submission ;
+    cov:clauseNumber "11-9-4-the-delete-submission-method" ;
+    rdfs:label "delete submission"@en ;
+    skos:definition """A submission whose method token is delete."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Instance of the submission method, and a direct subclass of submission."""@en .
+xforms:SubmissionResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "11-6-the-submission-resource" ;
+    cov:clauseNumber "11-6-1-the-resource-element" ;
+    rdfs:label "submission resource"@en ;
+    skos:definition """The resource element of a submission, which gives the URI the submission uses."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:MethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "11-7-1-the-method-element" ;
+    rdfs:label "method element"@en ;
+    skos:definition """The method element of a submission, which gives the method token."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Header a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "11-8-the-header-element" ;
+    rdfs:label "header"@en ;
+    skos:definition """A header element on a submission."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:HeaderName a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "loadConcepts" ;
+    rdfs:label "header name"@en ;
+    skos:definition """The name element of a submission header."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:HeaderValue a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "11-8-2-the-value-element" ;
+    rdfs:label "header value"@en ;
+    skos:definition """The value element of a submission header."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:CommonAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode,
+        [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlbase:XmlElement ] ;
+    cov:clauseNumber "3-2-1-common-attributes" ;
+    rdfs:label "common attribute"@en ;
+    skos:definition """An attribute from the XForms common attribute collection, borne by one element."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:Kind. It inheres in one XML Base element."""@en .
+xforms:LinkingAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CommonAttribute ;
+    cov:clauseNumber "3-2-2-linking-attributes" ;
+    rdfs:label "linking attribute"@en ;
+    skos:definition """An attribute from the linking attribute collection."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:SubKind."""@en .
+xforms:SingleNodeBinding a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CommonAttribute ;
+    cov:clauseNumber "3-2-3-single-node-binding-attributes" ;
+    rdfs:label "single-node binding"@en ;
+    skos:definition """An attribute that binds an element to one node."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:SubKind."""@en .
+xforms:NodeSetBinding a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CommonAttribute ;
+    cov:clauseNumber "model-ref" ;
+    rdfs:label "node-set binding"@en ;
+    skos:definition """An attribute that binds an element to a node-set."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:SubKind."""@en .
+xforms:MipAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CommonAttribute ;
+    cov:clauseNumber "model-nodeset" ;
+    rdfs:label "model item property attribute"@en ;
+    skos:definition """An attribute that states a model item property on a bind or a control."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:SubKind."""@en .
+xforms:MustUnderstand a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CommonAttribute ;
+    cov:clauseNumber "email-input" ;
+    rdfs:label "mustUnderstand mark"@en ;
+    skos:definition """The mark that says a processor must understand a foreign element."""@en ;
+    rdfs:comment """Particular: intrinsic mode. Stereotype: gufo:SubKind."""@en .
+xforms:ModelItemProperty a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality,
+        [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass gufo:Endurant ] ;
+    cov:clauseNumber "6-model-item-properties" ;
+    cov:clauseNumber "6-1-model-item-property-definitions" ;
+    rdfs:label "model item property"@en ;
+    skos:definition """A quality of a bound node: type, readonly, required, relevant, calculate, constraint, or p3ptype."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:Kind. xforms:lexicalValue is a subproperty of gufo:hasQualityValue."""@en .
+xforms:TypeProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-1-the-type-property" ;
+    rdfs:label "type property"@en ;
+    skos:definition """The type quality of a bound node."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:ReadonlyProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-2-the-readonly-property" ;
+    rdfs:label "readonly property"@en ;
+    skos:definition """The readonly quality of a bound node."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:RequiredProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-3-the-required-property" ;
+    rdfs:label "required property"@en ;
+    skos:definition """The required quality of a bound node."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:RelevantProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-4-the-relevant-property" ;
+    rdfs:label "relevant property"@en ;
+    skos:definition """The relevant quality of a bound node."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:CalculateProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-5-the-calculate-property" ;
+    rdfs:label "calculate property"@en ;
+    skos:definition """The calculate quality of a bound node. Its expression is an XPath expression."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:ConstraintProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "2-3-constraining-values" ;
+    cov:clauseNumber "6-1-6-the-constraint-property" ;
+    rdfs:label "constraint property"@en ;
+    skos:definition """The constraint quality of a bound node. Its expression is an XPath expression."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:P3PProperty a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty ;
+    cov:clauseNumber "6-1-7-the-p3ptype-property" ;
+    cov:clauseNumber "d-privacy-considerations" ;
+    cov:clauseNumber "d-1-using-p3p-with-xforms" ;
+    rdfs:label "p3ptype property"@en ;
+    skos:definition """The P3P type quality of a bound node."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind."""@en .
+xforms:RepeatIndex a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ModelItemProperty,
+        [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xforms:Repeat ] ;
+    rdfs:label "repeat index"@en ;
+    skos:definition """The index quality of a repeat. It inheres in that repeat."""@en ;
+    rdfs:comment """Particular: quality. Stereotype: gufo:SubKind. The index function reads this quality. The repeat-processing steps are not a class."""@en .
+xforms:EmptyContentValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-1-additional-xforms-datatypes-to-allow-empty-content" ;
+    rdfs:label "empty-content value"@en ;
+    skos:definition """A value of an XForms datatype that allows empty content."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:ListItemValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-2-xforms-listitem" ;
+    rdfs:label "listItem value"@en ;
+    skos:definition """A value of the listItem datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:ListItemsValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-3-xforms-listitems" ;
+    rdfs:label "listItems value"@en ;
+    skos:definition """A value of the listItems datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:DayTimeDurationValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-4-xforms-daytimeduration" ;
+    rdfs:label "dayTimeDuration value"@en ;
+    skos:definition """A value of the dayTimeDuration datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:YearMonthDurationValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-5-xforms-yearmonthduration" ;
+    rdfs:label "yearMonthDuration value"@en ;
+    skos:definition """A value of the yearMonthDuration datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:EmailValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-6-xforms-email" ;
+    rdfs:label "email value"@en ;
+    skos:definition """A value of the email datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:CardNumberValue a owl:Class , gufo:AbstractIndividualType, xforms:XFormsDatatype ;
+    rdfs:subClassOf xforms:XFormsAtomicValue ;
+    cov:clauseNumber "5-2-7-xforms-card-number" ;
+    rdfs:label "card-number value"@en ;
+    skos:definition """A value of the card-number datatype."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of the XForms datatype, and a direct subclass of the atomic value."""@en .
+xforms:FormControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "8-core-form-controls" ;
+    cov:clauseNumber "8-1-the-xforms-core-form-controls-module" ;
+    cov:clauseNumber "elems-inline" ;
+    rdfs:label "form control"@en ;
+    skos:definition """A form control element. Core controls and container controls are the two subkinds."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. Identity is xmlbase:XmlElement. Aligned with xml1:Element. Not an XPath node."""@en .
+xforms:CoreFormControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:FormControl ;
+    rdfs:label "core form control"@en ;
+    skos:definition """A form control from the core module, as distinct from a container control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ContainerFormControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:FormControl ;
+    cov:clauseNumber "9-container-form-controls" ;
+    rdfs:label "container form control"@en ;
+    skos:definition """A group, a switch, or a repeat."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Input a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "def-non-relevant-form-control-conditions" ;
+    rdfs:label "input"@en ;
+    skos:definition """A core form control for free-form entry of a value."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Secret a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-3-the-secret-element" ;
+    rdfs:label "secret"@en ;
+    skos:definition """A core form control for entry that a processor conceals."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Textarea a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-4-the-textarea-element" ;
+    rdfs:label "textarea"@en ;
+    skos:definition """A core form control for multiline entry."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Output a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-5-the-output-element" ;
+    rdfs:label "output"@en ;
+    skos:definition """A core form control that displays a value."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Upload a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-6-the-upload-element" ;
+    rdfs:label "upload"@en ;
+    skos:definition """A core form control for selecting a file."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Range a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-7-the-range-element" ;
+    rdfs:label "range"@en ;
+    skos:definition """A core form control for a value chosen inside a range."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Trigger a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-8-the-trigger-element" ;
+    rdfs:label "trigger"@en ;
+    skos:definition """A core form control that a user activates."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SubmitControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-9-the-submit-element" ;
+    rdfs:label "submit control"@en ;
+    skos:definition """A core form control that starts a submission. It is not the submission element."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SelectControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-10-the-select-element" ;
+    rdfs:label "select"@en ;
+    skos:definition """A core form control for selecting several items."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Select1 a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:CoreFormControl ;
+    cov:clauseNumber "8-1-11-the-select1-element" ;
+    rdfs:label "select1"@en ;
+    skos:definition """A core form control for selecting one item."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Group a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ContainerFormControl ;
+    cov:clauseNumber "def-container-form-control" ;
+    cov:clauseNumber "9-1-1-the-group-element" ;
+    rdfs:label "group"@en ;
+    skos:definition """A container form control that groups other controls."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Switch a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ContainerFormControl ;
+    cov:clauseNumber "9-2-the-xforms-switch-module" ;
+    cov:clauseNumber "9-2-1-the-switch-element" ;
+    rdfs:label "switch"@en ;
+    skos:definition """A container form control that shows one case."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Repeat a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:ContainerFormControl ;
+    cov:clauseNumber "9-3-the-xforms-repeat-module" ;
+    cov:clauseNumber "9-3-1-the-repeat-element" ;
+    rdfs:label "repeat"@en ;
+    skos:definition """A container form control that repeats a homogeneous set of rows."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Case a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "editButton" ;
+    rdfs:label "case"@en ;
+    skos:definition """A case element inside a switch. It is not itself a form control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:UiSupport a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "8-2-common-support-elements" ;
+    rdfs:label "UI support element"@en ;
+    skos:definition """A label, help, hint, or alert element attached to a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Label a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-2-1-the-label-element" ;
+    rdfs:label "label"@en ;
+    skos:definition """A label element for a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Help a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-2-2-the-help-element" ;
+    rdfs:label "help"@en ;
+    skos:definition """A help element for a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Hint a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-2-3-the-hint-element" ;
+    rdfs:label "hint"@en ;
+    skos:definition """A hint element for a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Alert a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-2-4-the-alert-element" ;
+    rdfs:label "alert"@en ;
+    skos:definition """An alert element for a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:OutputMediatype a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "ui-output-mediatype-attr" ;
+    rdfs:label "output mediatype"@en ;
+    skos:definition """A mediatype element of an output control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:FilenameElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-1-6-1-the-filename-element" ;
+    rdfs:label "filename"@en ;
+    skos:definition """A filename element of an upload control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:UploadMediatype a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:UiSupport ;
+    cov:clauseNumber "8-1-6-2-the-mediatype-element-for-upload" ;
+    rdfs:label "upload mediatype"@en ;
+    skos:definition """A mediatype element of an upload control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SelectionMarkup a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "8-3-common-markup-for-selection-controls" ;
+    rdfs:label "selection markup"@en ;
+    skos:definition """Markup that describes the choices of a select or select1 control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Choices a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:SelectionMarkup ;
+    cov:clauseNumber "8-3-1-the-choices-element" ;
+    rdfs:label "choices"@en ;
+    skos:definition """A choices element that groups selection items."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Item a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:SelectionMarkup ;
+    cov:clauseNumber "8-3-2-the-item-element" ;
+    rdfs:label "item"@en ;
+    skos:definition """An item element in a selection control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SelectionValue a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:SelectionMarkup ;
+    cov:clauseNumber "8-3-3-the-value-element" ;
+    rdfs:label "selection value"@en ;
+    skos:definition """A value element of a selection item."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Itemset a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:SelectionMarkup ;
+    cov:clauseNumber "9-3-6-the-itemset-element" ;
+    rdfs:label "itemset"@en ;
+    skos:definition """An itemset element that builds selection items from a node-set."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:Copy a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:SelectionMarkup ;
+    cov:clauseNumber "flavors" ;
+    rdfs:label "copy"@en ;
+    skos:definition """A copy element that copies a node into a selection item."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ExtensionElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "3-4-the-xforms-extension-module" ;
+    cov:clauseNumber "3-4-1-the-extension-element" ;
+    rdfs:label "extension element"@en ;
+    skos:definition """An extension element that carries foreign markup."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:XFormsAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-xforms-actions" ;
+    rdfs:label "XForms action"@en ;
+    skos:definition """An action element that a processor can carry out. The element is not the carrying-out."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:GroupingAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "action-deferred-update-behavior" ;
+    rdfs:label "action"@en ;
+    skos:definition """An action element that groups other actions."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SetvalueAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-2-the-setvalue-element" ;
+    rdfs:label "setvalue"@en ;
+    skos:definition """An action that sets the value of a bound node."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:InsertAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "put-here" ;
+    rdfs:label "insert"@en ;
+    skos:definition """An action that inserts nodes into instance data."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:DeleteAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "I2" ;
+    rdfs:label "delete action"@en ;
+    skos:definition """An action that deletes nodes from instance data."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SetindexAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "D3" ;
+    rdfs:label "setindex"@en ;
+    skos:definition """An action that sets the index of a repeat."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ToggleAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-6-the-toggle-element" ;
+    rdfs:label "toggle"@en ;
+    skos:definition """An action that selects a case of a switch."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SetfocusAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-7-the-setfocus-element" ;
+    rdfs:label "setfocus"@en ;
+    skos:definition """An action that moves focus to a control."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:DispatchAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-8-the-dispatch-element" ;
+    rdfs:label "dispatch"@en ;
+    skos:definition """An action that dispatches an event."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:RebuildAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-9-the-rebuild-element" ;
+    rdfs:label "rebuild action"@en ;
+    skos:definition """An action element that requests a rebuild."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:RecalculateAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-10-the-recalculate-element" ;
+    rdfs:label "recalculate action"@en ;
+    skos:definition """An action element that requests a recalculation."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:RevalidateAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-11-the-revalidate-element" ;
+    rdfs:label "revalidate action"@en ;
+    skos:definition """An action element that requests a revalidation."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:RefreshAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-12-the-refresh-element" ;
+    rdfs:label "refresh action"@en ;
+    skos:definition """An action element that requests a refresh."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ResetAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-13-the-reset-element" ;
+    rdfs:label "reset action"@en ;
+    skos:definition """An action element that requests a reset."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:LoadAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-14-the-load-element" ;
+    rdfs:label "load"@en ;
+    skos:definition """An action that loads a resource."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:SendAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-15-the-send-element" ;
+    rdfs:label "send"@en ;
+    skos:definition """An action that sends a submission."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:MessageAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-16-the-message-element" ;
+    rdfs:label "message"@en ;
+    skos:definition """An action that presents a message."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ConditionalAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-17-conditional-execution-of-xforms-actions" ;
+    rdfs:label "conditional action"@en ;
+    skos:definition """An action whose carrying-out is gated by a condition."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:IteratedAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "PurchaseOrderRepeat" ;
+    rdfs:label "iterated action"@en ;
+    skos:definition """An action whose carrying-out repeats while a condition holds."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ExtensionAction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xforms:XFormsAction ;
+    cov:clauseNumber "10-19-actions-from-other-modules" ;
+    rdfs:label "extension action"@en ;
+    skos:definition """An action from a module other than the XForms action module."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind."""@en .
+xforms:ToggleCase a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-6-1-the-case-element-child-of-the-toggle-element" ;
+    rdfs:label "toggle case"@en ;
+    skos:definition """The case child of a toggle action. It names the case to select. It is not the case element of a switch."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:SetfocusControl a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-7-1-the-control-element-child-of-the-setfocus-element" ;
+    rdfs:label "setfocus control"@en ;
+    skos:definition """The control child of a setfocus action. It names the control to focus."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:DispatchName a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-8-1-the-name-child-element" ;
+    rdfs:label "dispatch name"@en ;
+    skos:definition """The name child of a dispatch action."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:DispatchTarget a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-8-2-the-targetid-child-element" ;
+    rdfs:label "dispatch target"@en ;
+    skos:definition """The targetid child of a dispatch action."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:DispatchDelay a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-8-3-the-delay-child-element" ;
+    rdfs:label "dispatch delay"@en ;
+    skos:definition """The delay child of a dispatch action."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:LoadResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlElement ;
+    cov:clauseNumber "10-14-1-the-resource-element-child-of-load" ;
+    rdfs:label "load resource"@en ;
+    skos:definition """The resource child of a load action."""@en ;
+    rdfs:comment """Particular: object. Stereotype: gufo:SubKind. A child element of an action, not the action itself."""@en .
+xforms:NotificationEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointUnionOf ( xforms:ModelConstructEvent xforms:ModelConstructDoneEvent xforms:ReadyEvent xforms:ModelDestructEvent xforms:RebuildEvent xforms:RecalculateEvent xforms:RevalidateEvent xforms:RefreshEvent xforms:ResetEvent xforms:NextEvent xforms:PreviousEvent xforms:FocusEvent xforms:HelpEvent xforms:HintEvent xforms:SubmitEvent xforms:SubmitSerializeEvent xforms:InsertEvent xforms:DeleteEvent xforms:ValueChangedEvent xforms:ValidEvent xforms:InvalidEvent xforms:ReadonlyEvent xforms:ReadwriteEvent xforms:RequiredEvent xforms:OptionalEvent xforms:EnabledEvent xforms:DisabledEvent xforms:DomActivateEvent xforms:DomFocusInEvent xforms:DomFocusOutEvent xforms:SelectEvent xforms:DeselectEvent xforms:InRangeEvent xforms:OutOfRangeEvent xforms:ScrollFirstEvent xforms:ScrollLastEvent xforms:SubmitDoneEvent xforms:BindingExceptionEvent xforms:ComputeExceptionEvent xforms:VersionExceptionEvent xforms:LinkExceptionEvent xforms:OutputErrorEvent xforms:SubmitErrorEvent ) ;
+    cov:clauseNumber "4-1-events-overview" ;
+    cov:clauseNumber "4-2-initialization-events" ;
+    cov:clauseNumber "4-3-interaction-events" ;
+    cov:clauseNumber "4-4-notification-events" ;
+    cov:clauseNumber "4-5-error-indications" ;
+    rdfs:label "notification event"@en ;
+    skos:definition """A notification whose name is one of the names this recommendation defines, including the DOM events it uses."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. The set of names is closed. Ordering among notifications is not a class."""@en .
+xforms:ModelConstructEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    rdfs:label "model-construct"@en ;
+    skos:definition """Notification that model construction has started."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ModelConstructDoneEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    rdfs:label "model-construct-done"@en ;
+    skos:definition """Notification that model construction has finished."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ReadyEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-2-3-the-xforms-ready-event" ;
+    rdfs:label "ready"@en ;
+    skos:definition """Notification that the processor is ready for interaction."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ModelDestructEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    rdfs:label "model-destruct"@en ;
+    skos:definition """Notification that the model is being destroyed."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:RebuildEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    rdfs:label "rebuild"@en ;
+    skos:definition """Notification that requests a rebuild of the instance tree."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:RecalculateEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    rdfs:label "recalculate"@en ;
+    skos:definition """Notification that requests recalculation."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:RevalidateEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    rdfs:label "revalidate"@en ;
+    skos:definition """Notification that requests revalidation."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:RefreshEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "def-validity" ;
+    rdfs:label "refresh"@en ;
+    skos:definition """Notification that requests a refresh of the controls."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ResetEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    rdfs:label "reset"@en ;
+    skos:definition """Notification that requests a reset of instance data."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:NextEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    rdfs:label "next"@en ;
+    skos:definition """Notification that moves to the next control."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:PreviousEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    rdfs:label "previous"@en ;
+    skos:definition """Notification that moves to the previous control."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:FocusEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    rdfs:label "focus"@en ;
+    skos:definition """Notification that sets focus."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:HelpEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    rdfs:label "help event"@en ;
+    skos:definition """Notification that requests help."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:HintEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    rdfs:label "hint event"@en ;
+    skos:definition """Notification that requests a hint."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:SubmitEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-9-the-xforms-submit-event" ;
+    cov:clauseNumber "11-2-the-xforms-submit-event" ;
+    rdfs:label "submit event"@en ;
+    skos:definition """Notification that starts a submission."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:SubmitSerializeEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-3-10-the-xforms-submit-serialize-event" ;
+    cov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    rdfs:label "submit-serialize"@en ;
+    skos:definition """Notification that a submission is serializing its data."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:InsertEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    rdfs:label "insert event"@en ;
+    skos:definition """Notification that nodes were inserted."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DeleteEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    rdfs:label "delete event"@en ;
+    skos:definition """Notification that nodes were deleted."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ValueChangedEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    rdfs:label "value-changed"@en ;
+    skos:definition """Notification that a control value changed."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ValidEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    rdfs:label "valid"@en ;
+    skos:definition """Notification that a value is valid."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:InvalidEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    rdfs:label "invalid"@en ;
+    skos:definition """Notification that a value is invalid."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ReadonlyEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    rdfs:label "readonly event"@en ;
+    skos:definition """Notification that a node is readonly."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ReadwriteEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    rdfs:label "readwrite"@en ;
+    skos:definition """Notification that a node is read-write."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:RequiredEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    rdfs:label "required event"@en ;
+    skos:definition """Notification that a node is required."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:OptionalEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    rdfs:label "optional"@en ;
+    skos:definition """Notification that a node is optional."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:EnabledEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    rdfs:label "enabled"@en ;
+    skos:definition """Notification that a control is enabled."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DisabledEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    rdfs:label "disabled"@en ;
+    skos:definition """Notification that a control is disabled."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DomActivateEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-12-the-domactivate-event" ;
+    rdfs:label "DOMActivate"@en ;
+    skos:definition """The DOMActivate notification used by a trigger."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DomFocusInEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    rdfs:label "DOMFocusIn"@en ;
+    skos:definition """The DOMFocusIn notification."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DomFocusOutEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    rdfs:label "DOMFocusOut"@en ;
+    skos:definition """The DOMFocusOut notification."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:SelectEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    rdfs:label "select event"@en ;
+    skos:definition """Notification that an item was selected."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:DeselectEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    rdfs:label "deselect"@en ;
+    skos:definition """Notification that an item was deselected."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:InRangeEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    rdfs:label "in-range"@en ;
+    skos:definition """Notification that a value is in range."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:OutOfRangeEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    rdfs:label "out-of-range"@en ;
+    skos:definition """Notification that a value is out of range."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ScrollFirstEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    rdfs:label "scroll-first"@en ;
+    skos:definition """Notification to scroll to the first row of a repeat."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ScrollLastEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    rdfs:label "scroll-last"@en ;
+    skos:definition """Notification to scroll to the last row of a repeat."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:SubmitDoneEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-4-19-the-xforms-submit-done-event" ;
+    cov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    rdfs:label "submit-done"@en ;
+    skos:definition """Notification that a submission completed."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:BindingExceptionEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    rdfs:label "binding-exception"@en ;
+    skos:definition """Notification of a binding failure."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ComputeExceptionEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    rdfs:label "compute-exception"@en ;
+    skos:definition """Notification of a computation failure."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:VersionExceptionEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    rdfs:label "version-exception"@en ;
+    skos:definition """Notification of a version failure."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:LinkExceptionEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    rdfs:label "link-exception"@en ;
+    skos:definition """Notification of a link failure."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:OutputErrorEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    rdfs:label "output-error"@en ;
+    skos:definition """Notification of an output failure."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:SubmitErrorEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xforms:NotificationEvent ;
+    cov:clauseNumber "4-5-6-the-xforms-submit-error-event" ;
+    cov:clauseNumber "chargeForRecord" ;
+    rdfs:label "submit-error"@en ;
+    skos:definition """Notification that a submission failed."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. One name in the closed notification set."""@en .
+xforms:ActionExecution a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "action execution"@en ;
+    skos:definition """The carrying-out of one action element."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. Disjoint from the action element. A sequence of executions is not a further class."""@en .
+xforms:SubmissionRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "submission activity"@en ;
+    skos:definition """The carrying-out of one submission configuration."""@en ;
+    rdfs:comment """Particular: event. Stereotype: gufo:EventType. Disjoint from the submission element. The submit notification is a separate class in the notification set."""@en .
+xforms:BindingViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "binding violation"@en ;
+    skos:definition """A situation in which a binding constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:ComputeViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "compute violation"@en ;
+    skos:definition """A situation in which a computation constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:VersionViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "version violation"@en ;
+    skos:definition """A situation in which a version constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:LinkViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "link violation"@en ;
+    skos:definition """A situation in which a link constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:OutputViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "output violation"@en ;
+    skos:definition """A situation in which an output constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:SubmitViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "submit violation"@en ;
+    skos:definition """A situation in which a submission constraint fails of a subject."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The matching notification is a separate event class."""@en .
+xforms:XFormsEvaluationContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xpath:EvaluationContext ;
+    cov:clauseNumber "7-xpath-expressions-in-xforms" ;
+    cov:clauseNumber "7-2-evaluation-context" ;
+    rdfs:label "XForms evaluation context"@en ;
+    skos:definition """An XPath evaluation context plus the XForms model and the instance in scope."""@en ;
+    rdfs:comment """Particular: situation. Stereotype: gufo:SituationType. The parent does not say its component list is exhaustive, so the model and the instance are additional components. No parent axiom is false."""@en .
+xforms:XFormsFunctionLibrary a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath:FunctionLibrary ;
+    cov:clauseNumber "fn" ;
+    cov:clauseNumber "7-6-boolean-functions" ;
+    cov:clauseNumber "7-7-number-functions" ;
+    cov:clauseNumber "7-8-string-functions" ;
+    cov:clauseNumber "7-9-date-and-time-functions" ;
+    cov:clauseNumber "7-10-node-set-functions" ;
+    cov:clauseNumber "7-11-object-functions" ;
+    rdfs:label "XForms function library"@en ;
+    skos:definition """The function library of an XForms processor. It includes the XForms functions. A host may add functions."""@en ;
+    rdfs:comment """Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Subclass of xpath:FunctionLibrary, whose definition already allows a host to add functions."""@en .
+
+
+
+xforms:HostDocument owl:disjointWith xforms:InstanceData .
+xforms:FormControl owl:disjointWith xpath:Node .
+xforms:ActionExecution owl:disjointWith xforms:XFormsAction .
+xforms:SubmissionRun owl:disjointWith xforms:Submission .
+xforms:Bind owl:disjointWith xforms:BindElement .
+xforms:CommonAttribute owl:disjointWith xforms:ModelItemProperty .
+xforms:XFormsProcessor owl:disjointWith xforms:XFormsGenerator .
+xforms:CoreFormControl owl:disjointWith xforms:ContainerFormControl .
+xforms:FormControl owl:disjointWith xforms:XFormsModel ,
+    xforms:InstanceElement , xforms:Submission , xforms:BindElement ,
+    xforms:Case , xforms:XFormsAction , xforms:ExtensionElement ,
+    xforms:UiSupport , xforms:SelectionMarkup , xforms:Header .
+xforms:Case owl:disjointWith xforms:ToggleCase .
+
+# Core controls are pairwise disjoint.
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xforms:Input
+    xforms:Secret
+    xforms:Textarea
+    xforms:Output
+    xforms:Upload
+    xforms:Range
+    xforms:Trigger
+    xforms:SubmitControl
+    xforms:SelectControl
+    xforms:Select1
+  ) ] .
+
+# Container controls are pairwise disjoint.
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xforms:Group
+    xforms:Switch
+    xforms:Repeat
+  ) ] .
+
+# Support elements are pairwise disjoint.
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xforms:Label
+    xforms:Help
+    xforms:Hint
+    xforms:Alert
+  ) ] .
+
+# Model item qualities are pairwise disjoint.
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xforms:TypeProperty
+    xforms:ReadonlyProperty
+    xforms:RequiredProperty
+    xforms:RelevantProperty
+    xforms:CalculateProperty
+    xforms:ConstraintProperty
+    xforms:P3PProperty
+    xforms:RepeatIndex
+  ) ] .
+
+# Violation situations are pairwise disjoint.
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xforms:BindingViolation
+    xforms:ComputeViolation
+    xforms:VersionViolation
+    xforms:LinkViolation
+    xforms:OutputViolation
+    xforms:SubmitViolation
+  ) ] .
+
+
+xforms:lexicalValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xforms:ModelItemProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "lexical value"@en ;
+    skos:definition "The lexical form of a model item property, including a repeat index."@en .
+
+xforms:containsModel a owl:ObjectProperty ;
+    rdfs:domain xforms:HostDocument ;
+    rdfs:range xforms:XFormsModel ;
+    rdfs:label "contains model"@en ;
+    skos:definition "Relates a host document to a model it contains."@en .
+
+xforms:containsInstance a owl:ObjectProperty ;
+    rdfs:domain xforms:HostDocument ;
+    rdfs:range xforms:InstanceData ;
+    rdfs:label "contains instance"@en ;
+    skos:definition "Relates a host document to instance data it contains."@en .
+
+xforms:statesBind a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xforms:BindElement ;
+    rdfs:range xforms:Bind ;
+    rdfs:label "states bind"@en ;
+    skos:definition "Relates a bind element to the relator that element states."@en .
+
+xforms:selectsNodeset a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xforms:Bind ;
+    rdfs:range xpath:NodeSet ;
+    rdfs:label "selects node-set"@en ;
+    skos:definition "Relates a bind to the node-set it selects. The node-set is not a mediated endurant."@en .
+
+xforms:calculatedBy a owl:ObjectProperty ;
+    rdfs:domain xforms:CalculateProperty ;
+    rdfs:range xpath:Expression ;
+    rdfs:label "calculated by"@en ;
+    skos:definition "Relates a calculate quality to the XPath expression that computes it."@en .
+
+xforms:constrainedBy a owl:ObjectProperty ;
+    rdfs:domain xforms:ConstraintProperty ;
+    rdfs:range xpath:Expression ;
+    rdfs:label "constrained by"@en ;
+    skos:definition "Relates a constraint quality to the XPath expression that checks it."@en .
+
+xforms:contextModel a owl:ObjectProperty ;
+    rdfs:domain xforms:XFormsEvaluationContext ;
+    rdfs:range xforms:XFormsModel ;
+    rdfs:label "context model"@en ;
+    skos:definition "Relates an XForms evaluation context to the model in scope."@en .
+
+xforms:contextInstance a owl:ObjectProperty ;
+    rdfs:domain xforms:XFormsEvaluationContext ;
+    rdfs:range xforms:InstanceData ;
+    rdfs:label "context instance"@en ;
+    skos:definition "Relates an XForms evaluation context to the instance in scope."@en .
+
+xforms:providesFunction a owl:ObjectProperty ;
+    rdfs:domain xforms:XFormsFunctionLibrary ;
+    rdfs:range xforms:XFormsFunction ;
+    rdfs:label "provides function"@en ;
+    skos:definition "Relates a function library to a function it provides. The list is not closed: a host may add functions."@en .
+
+xforms:fnBooleanFromString a xforms:XFormsFunction ;
+    cov:clauseNumber "7-6-1-the-boolean-from-string-function" ;
+    rdfs:label "boolean-from-string"@en ;
+    skos:definition "The XForms function boolean-from-string."@en .
+xforms:fnIsCardNumber a xforms:XFormsFunction ;
+    cov:clauseNumber "7-6-2-the-is-card-number-function" ;
+    rdfs:label "is-card-number"@en ;
+    skos:definition "The XForms function is-card-number."@en .
+xforms:fnAvg a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-1-the-avg-function" ;
+    rdfs:label "avg"@en ;
+    skos:definition "The XForms function avg."@en .
+xforms:fnMin a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-2-the-min-function" ;
+    rdfs:label "min"@en ;
+    skos:definition "The XForms function min."@en .
+xforms:fnMax a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-3-the-max-function" ;
+    rdfs:label "max"@en ;
+    skos:definition "The XForms function max."@en .
+xforms:fnCountNonEmpty a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-4-the-count-non-empty-function" ;
+    rdfs:label "count-non-empty"@en ;
+    skos:definition "The XForms function count-non-empty."@en .
+xforms:fnIndex a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-5-the-index-function" ;
+    rdfs:label "index"@en ;
+    skos:definition "The XForms function index."@en .
+xforms:fnPower a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-6-the-power-function" ;
+    rdfs:label "power"@en ;
+    skos:definition "The XForms function power."@en .
+xforms:fnRandom a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-7-the-random-function" ;
+    rdfs:label "random"@en ;
+    skos:definition "The XForms function random."@en .
+xforms:fnCompare a xforms:XFormsFunction ;
+    cov:clauseNumber "7-7-8-the-compare-function" ;
+    rdfs:label "compare"@en ;
+    skos:definition "The XForms function compare."@en .
+xforms:fnIf a xforms:XFormsFunction ;
+    cov:clauseNumber "7-8-1-the-if-function" ;
+    rdfs:label "if"@en ;
+    skos:definition "The XForms function if."@en .
+xforms:fnProperty a xforms:XFormsFunction ;
+    cov:clauseNumber "7-8-2-the-property-function" ;
+    rdfs:label "property"@en ;
+    skos:definition "The XForms function property."@en .
+xforms:fnDigest a xforms:XFormsFunction ;
+    cov:clauseNumber "7-8-3-the-digest-function" ;
+    rdfs:label "digest"@en ;
+    skos:definition "The XForms function digest."@en .
+xforms:fnHmac a xforms:XFormsFunction ;
+    cov:clauseNumber "7-8-4-the-hmac-function" ;
+    rdfs:label "hmac"@en ;
+    skos:definition "The XForms function hmac."@en .
+xforms:fnLocalDate a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-1-the-local-date-function" ;
+    rdfs:label "local-date"@en ;
+    skos:definition "The XForms function local-date."@en .
+xforms:fnLocalDateTime a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-2-the-local-datetime-function" ;
+    rdfs:label "local-dateTime"@en ;
+    skos:definition "The XForms function local-dateTime."@en .
+xforms:fnNow a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-3-the-now-function" ;
+    rdfs:label "now"@en ;
+    skos:definition "The XForms function now."@en .
+xforms:fnDaysFromDate a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-4-the-days-from-date-function" ;
+    rdfs:label "days-from-date"@en ;
+    skos:definition "The XForms function days-from-date."@en .
+xforms:fnDaysToDate a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-5-the-days-to-date-function" ;
+    rdfs:label "days-to-date"@en ;
+    skos:definition "The XForms function days-to-date."@en .
+xforms:fnSecondsFromDateTime a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-6-the-seconds-from-datetime-function" ;
+    rdfs:label "seconds-from-dateTime"@en ;
+    skos:definition "The XForms function seconds-from-dateTime."@en .
+xforms:fnSecondsToDateTime a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-7-the-seconds-to-datetime-function" ;
+    rdfs:label "seconds-to-dateTime"@en ;
+    skos:definition "The XForms function seconds-to-dateTime."@en .
+xforms:fnAdjustDateTimeToTimezone a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-8-the-adjust-datetime-to-timezone-function" ;
+    rdfs:label "adjust-dateTime-to-timezone"@en ;
+    skos:definition "The XForms function adjust-dateTime-to-timezone."@en .
+xforms:fnSeconds a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-9-the-seconds-function" ;
+    rdfs:label "seconds"@en ;
+    skos:definition "The XForms function seconds."@en .
+xforms:fnMonths a xforms:XFormsFunction ;
+    cov:clauseNumber "7-9-10-the-months-function" ;
+    rdfs:label "months"@en ;
+    skos:definition "The XForms function months."@en .
+xforms:fnInstance a xforms:XFormsFunction ;
+    cov:clauseNumber "7-10-1-the-instance-function" ;
+    rdfs:label "instance"@en ;
+    skos:definition "The XForms function instance."@en .
+xforms:fnCurrent a xforms:XFormsFunction ;
+    cov:clauseNumber "orderform" ;
+    rdfs:label "current"@en ;
+    skos:definition "The XForms function current."@en .
+xforms:fnId a xforms:XFormsFunction ;
+    cov:clauseNumber "i2" ;
+    rdfs:label "id"@en ;
+    skos:definition "The XForms function id."@en .
+xforms:fnContext a xforms:XFormsFunction ;
+    cov:clauseNumber "7-10-4-the-context-function" ;
+    rdfs:label "context"@en ;
+    skos:definition "The XForms function context."@en .
+xforms:fnChoose a xforms:XFormsFunction ;
+    cov:clauseNumber "7-11-1-the-choose-function" ;
+    rdfs:label "choose"@en ;
+    skos:definition "The XForms function choose."@en .
+xforms:fnEvent a xforms:XFormsFunction ;
+    cov:clauseNumber "7-11-2-the-event-function" ;
+    rdfs:label "event"@en ;
+    skos:definition "The XForms function event."@en .
+
+xforms:xformsFunctionLibrary a xforms:XFormsFunctionLibrary ;
+    xforms:providesFunction
+        xforms:fnBooleanFromString,
+        xforms:fnIsCardNumber,
+        xforms:fnAvg,
+        xforms:fnMin,
+        xforms:fnMax,
+        xforms:fnCountNonEmpty,
+        xforms:fnIndex,
+        xforms:fnPower,
+        xforms:fnRandom,
+        xforms:fnCompare,
+        xforms:fnIf,
+        xforms:fnProperty,
+        xforms:fnDigest,
+        xforms:fnHmac,
+        xforms:fnLocalDate,
+        xforms:fnLocalDateTime,
+        xforms:fnNow,
+        xforms:fnDaysFromDate,
+        xforms:fnDaysToDate,
+        xforms:fnSecondsFromDateTime,
+        xforms:fnSecondsToDateTime,
+        xforms:fnAdjustDateTimeToTimezone,
+        xforms:fnSeconds,
+        xforms:fnMonths,
+        xforms:fnInstance,
+        xforms:fnCurrent,
+        xforms:fnId,
+        xforms:fnContext,
+        xforms:fnChoose,
+        xforms:fnEvent ;
+    rdfs:label "XForms function library"@en .
