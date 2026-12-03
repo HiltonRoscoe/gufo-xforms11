@@ -1,0 +1,13 @@
+context ModelDestructCtx
+
+sets
+  Phase
+
+constants
+  live
+  shutdown
+
+axioms
+  @phases partition(Phase,{live},{shutdown})
+
+end

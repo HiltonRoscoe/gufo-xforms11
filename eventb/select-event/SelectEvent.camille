@@ -1,0 +1,28 @@
+machine SelectEvent
+
+sees SelectEventCtx
+
+variables
+  phase
+  becameSelected
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_becameSelected becameSelected∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_becameSelected becameSelected ≔ TRUE
+  end
+
+  event dispatchSelect
+  where
+  @grd1 phase=pending
+  @grd2 becameSelected=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

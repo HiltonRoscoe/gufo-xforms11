@@ -1,0 +1,36 @@
+machine OutOfRange_flag
+
+refines OutOfRange
+
+sees OutOfRangeCtx
+
+variables
+  phase
+  representable
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_representable representable∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_representable representable ≔ FALSE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchOutOfRange
+  refines dispatchOutOfRange
+  where
+  @grd1 phase=pending
+  @grd2 representable=FALSE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

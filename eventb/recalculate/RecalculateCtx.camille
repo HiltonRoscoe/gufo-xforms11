@@ -1,0 +1,13 @@
+context RecalculateCtx
+
+sets
+  Phase
+
+constants
+  due
+  matched
+
+axioms
+  @phases partition(Phase,{due},{matched})
+
+end

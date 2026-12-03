@@ -1,0 +1,32 @@
+machine LinkException_flag
+
+refines LinkException
+
+sees LinkExceptionCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=halted⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ linking
+  @init_done done ≔ FALSE
+  end
+
+  event haltLink
+  refines haltLink
+  where
+  @grd1 phase=linking
+  then
+  @act1 phase ≔ halted
+  @act2 done ≔ TRUE
+  end
+
+end

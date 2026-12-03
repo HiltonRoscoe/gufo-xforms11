@@ -1,0 +1,36 @@
+machine InRange_flag
+
+refines InRange
+
+sees InRangeCtx
+
+variables
+  phase
+  representable
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_representable representable∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_representable representable ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchInRange
+  refines dispatchInRange
+  where
+  @grd1 phase=pending
+  @grd2 representable=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

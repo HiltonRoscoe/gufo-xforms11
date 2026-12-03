@@ -1,0 +1,29 @@
+machine SubmitDone
+
+sees SubmitDoneCtx
+
+variables
+  phase
+  inProgress
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ started
+  @init_inProgress inProgress ≔ TRUE
+  end
+
+  event completeSubmit
+  where
+  @grd1 phase=started
+  @grd2 inProgress=TRUE
+  then
+  @act1 phase ≔ completed
+  @act2 inProgress ≔ FALSE
+  end
+
+end

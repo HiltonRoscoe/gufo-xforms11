@@ -1,0 +1,32 @@
+machine ModelDestruct_flag
+
+refines ModelDestruct
+
+sees ModelDestructCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=shutdown⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ live
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchDestruct
+  refines dispatchDestruct
+  where
+  @grd1 phase=live
+  then
+  @act1 phase ≔ shutdown
+  @act2 done ≔ TRUE
+  end
+
+end

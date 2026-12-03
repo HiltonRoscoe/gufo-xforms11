@@ -1,0 +1,28 @@
+machine ScrollFirst
+
+sees ScrollFirstCtx
+
+variables
+  phase
+  belowFirst
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_belowFirst belowFirst∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_belowFirst belowFirst ≔ TRUE
+  end
+
+  event dispatchScrollFirst
+  where
+  @grd1 phase=pending
+  @grd2 belowFirst=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

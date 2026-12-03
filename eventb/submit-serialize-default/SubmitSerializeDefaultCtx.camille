@@ -1,0 +1,13 @@
+context SubmitSerializeDefaultCtx
+
+sets
+  Phase
+
+constants
+  opened
+  defaulted
+
+axioms
+  @phases partition(Phase,{opened},{defaulted})
+
+end

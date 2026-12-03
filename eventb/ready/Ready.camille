@@ -1,0 +1,24 @@
+machine Ready
+
+sees ReadyCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ controlsReady
+  end
+
+  event dispatchReady
+  where
+  @grd1 phase=controlsReady
+  then
+  @act1 phase ≔ ready
+  end
+
+end

@@ -1,0 +1,32 @@
+machine ModelConstructDone_flag
+
+refines ModelConstructDone
+
+sees ModelConstructDoneCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ modelsReady
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchConstructDone
+  refines dispatchConstructDone
+  where
+  @grd1 phase=modelsReady
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

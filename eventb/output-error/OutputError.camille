@@ -1,0 +1,24 @@
+machine OutputError
+
+sees OutputErrorCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ failed
+  end
+
+  event dispatchOutputError
+  where
+  @grd1 phase=failed
+  then
+  @act1 phase ≔ notified
+  end
+
+end

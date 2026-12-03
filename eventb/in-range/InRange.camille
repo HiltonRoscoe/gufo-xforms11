@@ -1,0 +1,28 @@
+machine InRange
+
+sees InRangeCtx
+
+variables
+  phase
+  representable
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_representable representable∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_representable representable ≔ TRUE
+  end
+
+  event dispatchInRange
+  where
+  @grd1 phase=pending
+  @grd2 representable=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

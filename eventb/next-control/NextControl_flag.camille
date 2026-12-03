@@ -1,0 +1,36 @@
+machine NextControl_flag
+
+refines NextControl
+
+sees NextControlCtx
+
+variables
+  phase
+  hasNext
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_hasNext hasNext∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=moved⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ placed
+  @init_hasNext hasNext ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event moveNext
+  refines moveNext
+  where
+  @grd1 phase=placed
+  @grd2 hasNext=TRUE
+  then
+  @act1 phase ≔ moved
+  @act2 done ≔ TRUE
+  end
+
+end

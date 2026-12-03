@@ -1,0 +1,13 @@
+context FocusCtx
+
+sets
+  Phase
+
+constants
+  unfocused
+  focused
+
+axioms
+  @phases partition(Phase,{unfocused},{focused})
+
+end

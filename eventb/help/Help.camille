@@ -1,0 +1,28 @@
+machine Help
+
+sees HelpCtx
+
+variables
+  phase
+  supplied
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_supplied supplied∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ requested
+  @init_supplied supplied ≔ TRUE
+  end
+
+  event showHelp
+  where
+  @grd1 phase=requested
+  @grd2 supplied=TRUE
+  then
+  @act1 phase ≔ shown
+  end
+
+end

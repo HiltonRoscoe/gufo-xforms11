@@ -1,0 +1,64 @@
+machine Recalculate_flag
+
+refines Recalculate
+
+sees RecalculateCtx
+
+variables
+  phase
+  circular
+  sequenced
+  deferred
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_circular circular∈BOOL
+  @typing_sequenced sequenced∈BOOL
+  @typing_deferred deferred∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=matched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  @init_circular circular ≔ FALSE
+  @init_sequenced sequenced ≔ TRUE
+  @init_deferred deferred ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event recalculate
+  refines recalculate
+  where
+  @grd1 phase=due
+  @grd2 circular=FALSE
+  then
+  @act1 phase ≔ matched
+  @act2 done ≔ TRUE
+  end
+
+  event recalculateInSequence
+  refines recalculate
+  where
+  @grd1 phase=due
+  @grd2 circular=FALSE
+  @grd3 sequenced=TRUE
+  then
+  @act1 phase ≔ matched
+  @act2 done ≔ TRUE
+  end
+
+  event recalculateDeferred
+  refines recalculate
+  where
+  @grd1 phase=due
+  @grd2 circular=FALSE
+  @grd3 deferred=TRUE
+  then
+  @act1 phase ≔ matched
+  @act2 done ≔ TRUE
+  end
+
+end

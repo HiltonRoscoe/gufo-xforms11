@@ -1,0 +1,36 @@
+machine Focus_flag
+
+refines Focus
+
+sees FocusCtx
+
+variables
+  phase
+  relevant
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_relevant relevant∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=focused⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unfocused
+  @init_relevant relevant ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event giveFocus
+  refines giveFocus
+  where
+  @grd1 phase=unfocused
+  @grd2 relevant=TRUE
+  then
+  @act1 phase ≔ focused
+  @act2 done ≔ TRUE
+  end
+
+end

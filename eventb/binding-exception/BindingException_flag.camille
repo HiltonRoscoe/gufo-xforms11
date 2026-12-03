@@ -1,0 +1,32 @@
+machine BindingException_flag
+
+refines BindingException
+
+sees BindingExceptionCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=halted⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ live
+  @init_done done ≔ FALSE
+  end
+
+  event haltBinding
+  refines haltBinding
+  where
+  @grd1 phase=live
+  then
+  @act1 phase ≔ halted
+  @act2 done ≔ TRUE
+  end
+
+end

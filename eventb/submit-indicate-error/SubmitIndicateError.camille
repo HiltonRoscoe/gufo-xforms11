@@ -1,0 +1,24 @@
+machine SubmitIndicateError
+
+sees SubmitIndicateErrorCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ attempt
+  end
+
+  event indicateError
+  where
+  @grd1 phase=attempt
+  then
+  @act1 phase ≔ indicated
+  end
+
+end

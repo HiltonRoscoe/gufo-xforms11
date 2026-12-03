@@ -1,0 +1,13 @@
+context HelpCtx
+
+sets
+  Phase
+
+constants
+  requested
+  shown
+
+axioms
+  @phases partition(Phase,{requested},{shown})
+
+end

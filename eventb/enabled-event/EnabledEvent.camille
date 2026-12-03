@@ -1,0 +1,28 @@
+machine EnabledEvent
+
+sees EnabledEventCtx
+
+variables
+  phase
+  marked
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_marked marked∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_marked marked ≔ TRUE
+  end
+
+  event dispatchEnabled
+  where
+  @grd1 phase=pending
+  @grd2 marked=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

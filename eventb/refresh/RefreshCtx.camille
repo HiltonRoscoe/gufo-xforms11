@@ -1,0 +1,13 @@
+context RefreshCtx
+
+sets
+  Phase
+
+constants
+  due
+  reflected
+
+axioms
+  @phases partition(Phase,{due},{reflected})
+
+end

@@ -1,0 +1,28 @@
+machine Focus
+
+sees FocusCtx
+
+variables
+  phase
+  relevant
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_relevant relevant∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unfocused
+  @init_relevant relevant ≔ TRUE
+  end
+
+  event giveFocus
+  where
+  @grd1 phase=unfocused
+  @grd2 relevant=TRUE
+  then
+  @act1 phase ≔ focused
+  end
+
+end

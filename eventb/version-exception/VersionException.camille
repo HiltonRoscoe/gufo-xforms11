@@ -1,0 +1,24 @@
+machine VersionException
+
+sees VersionExceptionCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ starting
+  end
+
+  event haltVersion
+  where
+  @grd1 phase=starting
+  then
+  @act1 phase ≔ halted
+  end
+
+end

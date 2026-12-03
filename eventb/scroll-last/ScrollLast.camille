@@ -1,0 +1,28 @@
+machine ScrollLast
+
+sees ScrollLastCtx
+
+variables
+  phase
+  aboveLast
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_aboveLast aboveLast∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_aboveLast aboveLast ≔ TRUE
+  end
+
+  event dispatchScrollLast
+  where
+  @grd1 phase=pending
+  @grd2 aboveLast=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

@@ -1,0 +1,36 @@
+machine DomActivate_flag
+
+refines DomActivate
+
+sees DomActivateCtx
+
+variables
+  phase
+  requested
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_requested requested∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_requested requested ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchActivate
+  refines dispatchActivate
+  where
+  @grd1 phase=pending
+  @grd2 requested=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

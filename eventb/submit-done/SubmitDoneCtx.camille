@@ -1,0 +1,13 @@
+context SubmitDoneCtx
+
+sets
+  Phase
+
+constants
+  started
+  completed
+
+axioms
+  @phases partition(Phase,{started},{completed})
+
+end

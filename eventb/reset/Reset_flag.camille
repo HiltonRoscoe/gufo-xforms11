@@ -1,0 +1,32 @@
+machine Reset_flag
+
+refines Reset
+
+sees ResetCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=restored⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  @init_done done ≔ FALSE
+  end
+
+  event reset
+  refines reset
+  where
+  @grd1 phase=due
+  then
+  @act1 phase ≔ restored
+  @act2 done ≔ TRUE
+  end
+
+end

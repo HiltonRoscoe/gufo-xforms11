@@ -1,0 +1,40 @@
+machine ModelConstructDoneUi_flag
+
+refines ModelConstructDoneUi
+
+sees ModelConstructDoneUiCtx
+
+variables
+  phase
+  instanceExisted
+  nodeExists
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_instanceExisted instanceExisted∈BOOL
+  @typing_nodeExists nodeExists∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=created⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_instanceExisted instanceExisted ≔ TRUE
+  @init_nodeExists nodeExists ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event createControl
+  refines createControl
+  where
+  @grd1 phase=pending
+  @grd2 instanceExisted=TRUE
+  @grd3 nodeExists=TRUE
+  then
+  @act1 phase ≔ created
+  @act2 done ≔ TRUE
+  end
+
+end

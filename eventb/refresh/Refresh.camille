@@ -1,0 +1,24 @@
+machine Refresh
+
+sees RefreshCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  end
+
+  event refresh
+  where
+  @grd1 phase=due
+  then
+  @act1 phase ≔ reflected
+  end
+
+end

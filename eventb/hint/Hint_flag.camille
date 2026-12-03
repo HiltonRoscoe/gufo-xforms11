@@ -1,0 +1,36 @@
+machine Hint_flag
+
+refines Hint
+
+sees HintCtx
+
+variables
+  phase
+  supplied
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_supplied supplied∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=shown⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ requested
+  @init_supplied supplied ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event showHint
+  refines showHint
+  where
+  @grd1 phase=requested
+  @grd2 supplied=TRUE
+  then
+  @act1 phase ≔ shown
+  @act2 done ≔ TRUE
+  end
+
+end

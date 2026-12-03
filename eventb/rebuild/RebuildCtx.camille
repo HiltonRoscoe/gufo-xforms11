@@ -1,0 +1,13 @@
+context RebuildCtx
+
+sets
+  Phase
+
+constants
+  due
+  rebuilt
+
+axioms
+  @phases partition(Phase,{due},{rebuilt})
+
+end

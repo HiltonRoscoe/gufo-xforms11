@@ -1,0 +1,36 @@
+machine DeleteEvent_flag
+
+refines DeleteEvent
+
+sees DeleteEventCtx
+
+variables
+  phase
+  succeeded
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_succeeded succeeded∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_succeeded succeeded ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchDelete
+  refines dispatchDelete
+  where
+  @grd1 phase=pending
+  @grd2 succeeded=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

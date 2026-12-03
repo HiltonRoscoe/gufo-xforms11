@@ -1,0 +1,24 @@
+machine ModelConstruct
+
+sees ModelConstructCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event dispatchConstruct
+  where
+  @grd1 phase=idle
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

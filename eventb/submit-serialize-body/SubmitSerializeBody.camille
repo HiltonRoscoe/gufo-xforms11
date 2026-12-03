@@ -1,0 +1,28 @@
+machine SubmitSerializeBody
+
+sees SubmitSerializeBodyCtx
+
+variables
+  phase
+  bodyEmpty
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_bodyEmpty bodyEmpty∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ opened
+  @init_bodyEmpty bodyEmpty ≔ FALSE
+  end
+
+  event useBodySerialization
+  where
+  @grd1 phase=opened
+  @grd2 bodyEmpty=FALSE
+  then
+  @act1 phase ≔ overridden
+  end
+
+end

@@ -1,0 +1,36 @@
+machine ScrollLast_flag
+
+refines ScrollLast
+
+sees ScrollLastCtx
+
+variables
+  phase
+  aboveLast
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_aboveLast aboveLast∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_aboveLast aboveLast ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchScrollLast
+  refines dispatchScrollLast
+  where
+  @grd1 phase=pending
+  @grd2 aboveLast=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

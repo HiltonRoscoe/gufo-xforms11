@@ -1,0 +1,28 @@
+machine ActionEnd
+
+sees ActionEndCtx
+
+variables
+  phase
+  deferredDone
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_deferredDone deferredDone∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ executing
+  @init_deferredDone deferredDone ≔ FALSE
+  end
+
+  event finishOutermost
+  where
+  @grd1 phase=executing
+  then
+  @act1 phase ≔ finished
+  @act2 deferredDone ≔ TRUE
+  end
+
+end

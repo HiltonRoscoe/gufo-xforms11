@@ -1,0 +1,37 @@
+machine SubmitError_flag
+
+refines SubmitError
+
+sees SubmitErrorCtx
+
+variables
+  phase
+  inProgress
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=failed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ failing
+  @init_inProgress inProgress ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event failSubmit
+  refines failSubmit
+  where
+  @grd1 phase=failing
+  @grd2 inProgress=TRUE
+  then
+  @act1 phase ≔ failed
+  @act2 inProgress ≔ FALSE
+  @act3 done ≔ TRUE
+  end
+
+end

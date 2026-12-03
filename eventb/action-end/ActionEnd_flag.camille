@@ -1,0 +1,36 @@
+machine ActionEnd_flag
+
+refines ActionEnd
+
+sees ActionEndCtx
+
+variables
+  phase
+  deferredDone
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_deferredDone deferredDone∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=finished⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ executing
+  @init_deferredDone deferredDone ≔ FALSE
+  @init_done done ≔ FALSE
+  end
+
+  event finishOutermost
+  refines finishOutermost
+  where
+  @grd1 phase=executing
+  then
+  @act1 phase ≔ finished
+  @act2 deferredDone ≔ TRUE
+  @act3 done ≔ TRUE
+  end
+
+end

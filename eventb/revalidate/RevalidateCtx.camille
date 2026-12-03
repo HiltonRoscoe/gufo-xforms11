@@ -1,0 +1,13 @@
+context RevalidateCtx
+
+sets
+  Phase
+
+constants
+  due
+  checked
+
+axioms
+  @phases partition(Phase,{due},{checked})
+
+end

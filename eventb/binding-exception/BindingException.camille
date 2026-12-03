@@ -1,0 +1,24 @@
+machine BindingException
+
+sees BindingExceptionCtx
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ live
+  end
+
+  event haltBinding
+  where
+  @grd1 phase=live
+  then
+  @act1 phase ≔ halted
+  end
+
+end

@@ -1,0 +1,13 @@
+context LinkExceptionCtx
+
+sets
+  Phase
+
+constants
+  linking
+  halted
+
+axioms
+  @phases partition(Phase,{linking},{halted})
+
+end

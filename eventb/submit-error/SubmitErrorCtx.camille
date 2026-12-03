@@ -1,0 +1,13 @@
+context SubmitErrorCtx
+
+sets
+  Phase
+
+constants
+  failing
+  failed
+
+axioms
+  @phases partition(Phase,{failing},{failed})
+
+end

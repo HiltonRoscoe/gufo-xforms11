@@ -1,0 +1,32 @@
+machine Ready_flag
+
+refines Ready
+
+sees ReadyCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=ready⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ controlsReady
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchReady
+  refines dispatchReady
+  where
+  @grd1 phase=controlsReady
+  then
+  @act1 phase ≔ ready
+  @act2 done ≔ TRUE
+  end
+
+end

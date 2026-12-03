@@ -1,0 +1,28 @@
+machine NextControl
+
+sees NextControlCtx
+
+variables
+  phase
+  hasNext
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_hasNext hasNext∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ placed
+  @init_hasNext hasNext ≔ TRUE
+  end
+
+  event moveNext
+  where
+  @grd1 phase=placed
+  @grd2 hasNext=TRUE
+  then
+  @act1 phase ≔ moved
+  end
+
+end

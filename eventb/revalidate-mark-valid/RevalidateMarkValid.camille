@@ -1,0 +1,28 @@
+machine RevalidateMarkValid
+
+sees RevalidateMarkValidCtx
+
+variables
+  phase
+  becameValid
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_becameValid becameValid∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ changed
+  @init_becameValid becameValid ≔ TRUE
+  end
+
+  event markValid
+  where
+  @grd1 phase=changed
+  @grd2 becameValid=TRUE
+  then
+  @act1 phase ≔ marked
+  end
+
+end

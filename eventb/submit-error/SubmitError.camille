@@ -1,0 +1,29 @@
+machine SubmitError
+
+sees SubmitErrorCtx
+
+variables
+  phase
+  inProgress
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ failing
+  @init_inProgress inProgress ≔ TRUE
+  end
+
+  event failSubmit
+  where
+  @grd1 phase=failing
+  @grd2 inProgress=TRUE
+  then
+  @act1 phase ≔ failed
+  @act2 inProgress ≔ FALSE
+  end
+
+end

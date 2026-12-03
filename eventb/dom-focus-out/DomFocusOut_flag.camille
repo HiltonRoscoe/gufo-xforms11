@@ -1,0 +1,36 @@
+machine DomFocusOut_flag
+
+refines DomFocusOut
+
+sees DomFocusOutCtx
+
+variables
+  phase
+  lost
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_lost lost∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_lost lost ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchFocusOut
+  refines dispatchFocusOut
+  where
+  @grd1 phase=pending
+  @grd2 lost=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end
