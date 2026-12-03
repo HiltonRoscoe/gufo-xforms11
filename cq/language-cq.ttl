@@ -1,0 +1,93 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#language-cq> a owl:Ontology ;
+    dc:title "gUFO-XForms 1.1 language competency questions"@en ;
+    rdfs:comment "Positive questions are entailments. A negative is an asserted disjointness or an inconsistency probe."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-input-control> a cq:Question ;
+    cq:id "sample-input-is-form-control" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xforms: <https://hiltonroscoe.com/ns/gufo/xforms#>
+        ASK { xforms:sampleInput a xforms:FormControl }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-instance-source> a cq:Question ;
+    cq:id "sample-instance-is-source-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xforms: <https://hiltonroscoe.com/ns/gufo/xforms#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        ASK { xforms:sampleInstance a xpath:SourceDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-execution-event> a cq:Question ;
+    cq:id "sample-execution-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xforms: <https://hiltonroscoe.com/ns/gufo/xforms#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xforms:sampleExecution a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-defines> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xforms: <https://hiltonroscoe.com/ns/gufo/xforms#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xforms:recommendation markup:defines xforms:xformsLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-disjoint-control-node> a cq:Question ;
+    cq:id "control-disjoint-node" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xforms:FormControl ;
+    cq:right xpath:Node .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-disjoint-action> a cq:Question ;
+    cq:id "execution-disjoint-action" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xforms:ActionExecution ;
+    cq:right xforms:XFormsAction .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-disjoint-submission> a cq:Question ;
+    cq:id "submission-run-disjoint-submission" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xforms:SubmissionRun ;
+    cq:right xforms:Submission .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-disjoint-documents> a cq:Question ;
+    cq:id "host-disjoint-instance" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xforms:HostDocument ;
+    cq:right xforms:InstanceData .
+
+<https://hiltonroscoe.com/ns/gufo/xforms#cq-both-documents> a cq:Question ;
+    cq:id "host-and-instance-inconsistent" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xforms:probeHostAndInstance a owl:NamedIndividual , xforms:HostDocument , xforms:InstanceData .
+        """ .

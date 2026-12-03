@@ -1,0 +1,30 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 for XML 1.0. This module does not import https://hiltonroscoe.com/ns/gufo/xml#.
+# It does not subclass xml1:Document or xml1:Element.
+# markup:alignsWith is not redeclared.
+# XML Base and XPath classes that this ontology subclasses are not repeated here.
+
+<https://hiltonroscoe.com/ns/gufo/xforms#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xforms#> ;
+    dc:title "gUFO-XForms 1.1 alignment"@en ;
+    rdfs:comment """
+        Cited XML is the Fourth Edition of 16 August 2006.
+        Modeled XML is the Fifth Edition of 26 November 2008.
+        HostDocument and InstanceData subclass xmlbase:XmlDocument, not xml1:Document.
+        Syntax elements subclass xmlbase:XmlElement, not xml1:Element.
+        The false step would be subclassing the Fifth Edition classes.
+    """@en .
+
+xforms:HostDocument markup:alignsWith xml1:Document .
+xforms:InstanceData markup:alignsWith xml1:Document .
+xforms:XFormsModel markup:alignsWith xml1:Element .
+xforms:FormControl markup:alignsWith xml1:Element .
+xforms:XFormsAction markup:alignsWith xml1:Element .
+xforms:Submission markup:alignsWith xml1:Element .
+xforms:BindElement markup:alignsWith xml1:Element .

@@ -1,0 +1,146 @@
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary and markup.
+# The reasoned spine does not import this module or the citation vocabulary.
+# A cited edition that differs from the modeled edition is not an import here.
+
+<https://hiltonroscoe.com/ns/gufo/xforms/citations#> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XForms 1.1 citation records"@en ;
+    rdfs:comment "Edition strings for the normative references of XForms 1.1. Imports of XPath and XML Base are on the spine, not in this file."@en .
+
+xforms:citedXPath a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "Same document and the same date. The spine imports that ontology. This module does not repeat the import. No owner axiom is false of the XForms constructs that subclass the XPath classes."@en .
+xforms:citedXmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base (Second Edition)"@en ;
+    cit:citedEdition "XML Base (Second Edition), 28 January 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "Same edition. The spine imports the base-uri module. This module does not repeat the import."@en .
+xforms:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 Fourth Edition"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fourth Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Different edition. Not an import. Not a subclass. Alignment is in ontology/alignment.ttl."@en .
+xforms:citedXmlns a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML Second Edition"@en ;
+    cit:citedEdition "Namespaces in XML (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Different edition. Not an import. Not a subclass. This ontology does not declare an expanded name."@en .
+xforms:citedXslt a markup:ReferencedPublication ;
+    rdfs:label "XSLT 1.0"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
+    rdfs:comment "Different edition. Not an import. Not a subclass."@en .
+xforms:citedXsdStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1 Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "Different edition. Not an import. Schema structures are not redeclared."@en .
+xforms:citedXsdDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2 Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "Different edition. Not an import. Schema built-in types are not declared. Local XForms datatypes are classes in the language module."@en .
+xforms:citedRfc2396 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2396"@en ;
+    cit:citedEdition "RFC 2396, Uniform Resource Identifiers (URI): Generic Syntax, August 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "Different edition. Not an import. No second URI class. Base URI values stay in XML Base."@en .
+xforms:citedRfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023, XML Media Types, January 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
+    rdfs:comment "Different edition. Not an import. Submission methods are the XForms enumeration."@en .
+xforms:citedC14n a markup:ReferencedPublication ;
+    rdfs:label "Exclusive XML Canonicalization 1.0"@en ;
+    cit:citedEdition "Exclusive XML Canonicalization Version 1.0, 18 July 2002" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/c14n#> ;
+    rdfs:comment "The recommendation names the algorithm as a submission option. The ontology models a different bundle. Not an import. No canonicalization class."@en .
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, W3C Recommendation 16 November 1999" .
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+<https://hiltonroscoe.com/ns/gufo/xslt30#> cit:modeledEdition "XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017" .
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012" .
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#> cit:modeledEdition "RFC 7303, XML Media Types" .
+<https://hiltonroscoe.com/ns/gufo/c14n#> cit:modeledEdition "Canonical XML Version 1.1, Exclusive XML Canonicalization Version 1.0, and Canonical XML Version 2.0" .
+xforms:citedSoap11 a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.1"@en ;
+    cit:citedEdition "SOAP 1.1, W3C Note 8 May 2000" ;
+    rdfs:comment "No ontology of this note is imported. SOAP submissions are not a class in this ontology."@en .
+xforms:citedSoap12 a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.2 Part 1"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 1, W3C Recommendation 27 April 2007" ;
+    rdfs:comment "No ontology of this edition is imported. SOAP submissions are not a class in this ontology."@en .
+xforms:citedHmac a markup:ReferencedPublication ;
+    rdfs:label "HMAC"@en ;
+    cit:citedEdition "RFC 2104, HMAC: Keyed-Hashing for Message Authentication, February 1997" ;
+    rdfs:comment "No ontology. The hmac function is an XForms function individual."@en .
+xforms:citedMd5 a markup:ReferencedPublication ;
+    rdfs:label "MD5"@en ;
+    cit:citedEdition "RFC 1321, The MD5 Message-Digest Algorithm, April 1992" ;
+    rdfs:comment "No ontology. Named as a digest algorithm, not as a class."@en .
+xforms:citedSha2 a markup:ReferencedPublication ;
+    rdfs:label "SHA-2"@en ;
+    cit:citedEdition "FIPS PUB 180-2, Secure Hash Standard, August 2002" ;
+    rdfs:comment "No ontology. Named as a digest algorithm, not as a class."@en .
+xforms:citedLuhn a markup:ReferencedPublication ;
+    rdfs:label "Luhn check"@en ;
+    cit:citedEdition "ISO/IEC 7812-1:2006, the Luhn check" ;
+    rdfs:comment "No ontology. The card-number datatype and the is-card-number function are local."@en .
+xforms:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, Key words for use in RFCs to Indicate Requirement Levels, March 1997" ;
+    rdfs:comment "Requirement-keyword specification. No class."@en .
+xforms:citedRfc2387 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2387"@en ;
+    cit:citedEdition "RFC 2387, The MIME Multipart/Related Content-type, August 1998" ;
+    rdfs:comment "No ontology. A serialization option, not a class."@en .
+xforms:citedRfc2388 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2388"@en ;
+    cit:citedEdition "RFC 2388, Returning Values from Forms: multipart/form-data, August 1998" ;
+    rdfs:comment "No ontology. A serialization option, not a class."@en .
+xforms:citedRfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    cit:citedEdition "RFC 2616, Hypertext Transfer Protocol -- HTTP/1.1, June 1999" ;
+    rdfs:comment "No ontology. The submission methods are the XForms enumeration."@en .
+xforms:citedRfc2822 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2822"@en ;
+    cit:citedEdition "RFC 2822, Internet Message Format, April 2001" ;
+    rdfs:comment "No ontology. No message class."@en .
+xforms:citedUca a markup:ReferencedPublication ;
+    rdfs:label "Unicode Collation Algorithm"@en ;
+    cit:citedEdition "Unicode Collation Algorithm, Unicode Technical Standard #10" ;
+    rdfs:comment "Wave-10 repository gufo-uax10 is not on main. Citation only. No import."@en .
+xforms:citedXhtmlMod a markup:ReferencedPublication ;
+    rdfs:label "XHTML Modularization 1.1"@en ;
+    cit:citedEdition "XHTML Modularization 1.1, W3C Recommendation 8 October 2008" ;
+    rdfs:comment "Wave-10 repository gufo-xhtml-mod is not on main. Citation only. No import."@en .
+xforms:citedXmlEvents a markup:ReferencedPublication ;
+    rdfs:label "XML Events"@en ;
+    cit:citedEdition "XML Events, W3C Recommendation 14 October 2003" ;
+    rdfs:comment "No repository on main. Listener syntax is not re-axiomatized. Notification names are the local event classes."@en .
+xforms:citedXhtml10 a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.0"@en ;
+    cit:citedEdition "XHTML 1.0, W3C Recommendation 1 August 2002" ;
+    rdfs:comment "No ontology on main. Not an import."@en .
+xforms:citedXForms10 a markup:ReferencedPublication ;
+    rdfs:label "XForms 1.0"@en ;
+    cit:citedEdition "XForms 1.0, W3C Recommendation 14 March 2006" ;
+    rdfs:comment "No ontology. Not an import. This ontology does not amend XForms 1.0. The erratum amends the 2009 recommendation."@en .
+xforms:citedDom2Events a markup:ReferencedPublication ;
+    rdfs:label "DOM Level 2 Events"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 2 Events Specification, 13 November 2000" ;
+    rdfs:comment "Wave-10 repository gufo-dom is not on main and models a different edition. Citation only. No import."@en .
+
