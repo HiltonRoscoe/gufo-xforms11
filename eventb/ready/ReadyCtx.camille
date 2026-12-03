@@ -1,0 +1,13 @@
+context ReadyCtx
+
+sets
+  Phase
+
+constants
+  controlsReady
+  ready
+
+axioms
+  @phases partition(Phase,{controlsReady},{ready})
+
+end

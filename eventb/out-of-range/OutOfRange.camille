@@ -1,0 +1,28 @@
+machine OutOfRange
+
+sees OutOfRangeCtx
+
+variables
+  phase
+  representable
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_representable representable∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_representable representable ≔ FALSE
+  end
+
+  event dispatchOutOfRange
+  where
+  @grd1 phase=pending
+  @grd2 representable=FALSE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

@@ -1,0 +1,13 @@
+context ModelConstructCtx
+
+sets
+  Phase
+
+constants
+  idle
+  dispatched
+
+axioms
+  @phases partition(Phase,{idle},{dispatched})
+
+end

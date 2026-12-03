@@ -1,0 +1,13 @@
+context VersionExceptionCtx
+
+sets
+  Phase
+
+constants
+  starting
+  halted
+
+axioms
+  @phases partition(Phase,{starting},{halted})
+
+end

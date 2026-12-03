@@ -1,0 +1,13 @@
+context SubmitSerializeBodyCtx
+
+sets
+  Phase
+
+constants
+  opened
+  overridden
+
+axioms
+  @phases partition(Phase,{opened},{overridden})
+
+end

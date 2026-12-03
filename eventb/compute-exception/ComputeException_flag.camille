@@ -1,0 +1,32 @@
+machine ComputeException_flag
+
+refines ComputeException
+
+sees ComputeExceptionCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=halted⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ live
+  @init_done done ≔ FALSE
+  end
+
+  event haltCompute
+  refines haltCompute
+  where
+  @grd1 phase=live
+  then
+  @act1 phase ≔ halted
+  @act2 done ≔ TRUE
+  end
+
+end

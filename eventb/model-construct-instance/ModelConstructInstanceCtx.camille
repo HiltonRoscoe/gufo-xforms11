@@ -1,0 +1,13 @@
+context ModelConstructInstanceCtx
+
+sets
+  Phase
+
+constants
+  unbuilt
+  built
+
+axioms
+  @phases partition(Phase,{unbuilt},{built})
+
+end

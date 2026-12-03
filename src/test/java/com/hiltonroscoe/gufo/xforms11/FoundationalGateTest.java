@@ -49,18 +49,32 @@ class FoundationalGateTest {
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
         assertEquals(0, domainClassCount(files));
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
-        assertFalse(Files.exists(ROOT.resolve("eventb")));
-        assertFalse(Files.exists(ROOT.resolve(".github/workflows/eventb.yml")));
+        assertTrue(Files.isDirectory(ROOT.resolve("eventb")));
+        assertTrue(Files.isRegularFile(ROOT.resolve(".github/workflows/eventb.yml")));
+        try (var walk = Files.walk(ROOT.resolve("eventb"))) {
+            walk.filter(Files::isRegularFile).forEach(path -> {
+                String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
+                for (String extension : List.of(".buc", ".bum", ".bpr", ".bps", ".bpo", ".bcm", ".bcc")) {
+                    assertFalse(name.endsWith(extension), path.toString());
+                }
+            });
+        }
 
         for (var relative : List.of(
                 "ontology/foundational.ttl",
                 "ontology/foundational-abox.ttl",
+                "ontology/language.ttl",
+                "ontology/language-abox.ttl",
+                "ontology/alignment.ttl",
+                "ontology/citations.ttl",
                 "ontology/clauses.ttl",
                 "ontology/coverage.ttl",
-                "cq/foundational-cq.ttl")) {
+                "cq/foundational-cq.ttl",
+                "cq/language-cq.ttl")) {
             var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
             assertFalse(text.contains("xforms:Document"), relative);
             assertFalse(text.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/coverage#>"), relative);
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"), relative);
         }
 
         String spine = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
@@ -80,7 +94,7 @@ class FoundationalGateTest {
 
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
         assertTrue(lock.contains("gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3"), lock);
-        assertTrue(lock.contains("gufo-harness=56e542d3e188f9cc96c2591f2ba8a86360cf2f1b"), lock);
+        assertTrue(lock.contains("gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9"), lock);
         assertTrue(lock.contains("gufo-markup=9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5"), lock);
         assertTrue(lock.contains("gufo-citation=86932e75c598a6fb8d0998c6cad8c98d72f4bdb5"), lock);
         assertTrue(lock.contains("gufo-xpath1.0=c05c36f2f9e266d8757be2c372beb17bfe51c11c"), lock);

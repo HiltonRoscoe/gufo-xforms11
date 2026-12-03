@@ -1,0 +1,2734 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xforms: <https://hiltonroscoe.com/ns/gufo/xforms#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+
+# Behavioral sentences of XForms 1.1. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xforms#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XForms 1.1 Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the 20 October 2009 recommendation. Camille developments live in sibling directories. This registry does not import the XForms ontology."@en .
+
+xforms:EbA01Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ModelConstruct.bum" ;
+    ebcov:rodinElement "dispatchConstruct" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: phase=idle / phase ≔ dispatched. Initialization begins by dispatching xforms-model-construct to each model. The machine records that dispatch. It does not choose how the processor was requested to start."@en .
+
+xforms:EbA01Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ModelConstructCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: machine-state idle dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA01Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstruct_flag.bum" ;
+    ebcov:rodinElement "dispatchConstruct" ;
+    ebcov:refines "dispatchConstruct" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: phase=idle / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA01Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstruct_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA01Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstruct_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA02Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rodinComponent "ModelConstructInstance.bum" ;
+    ebcov:rodinElement "buildInstance" ;
+    ebcov:guard "phase=unbuilt" ;
+    ebcov:guard "linkFailed=FALSE" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=unbuilt / linkFailed=FALSE / phase ≔ built. For each instance element, construction builds an XPath data model when the remote document can be read. A link failure is the guard that withholds this step. The instance stays distinct from the notification."@en .
+
+xforms:EbA02Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ModelConstructInstanceCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: machine-state unbuilt built. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA02Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rodinComponent "ModelConstructInstance_flag.bum" ;
+    ebcov:rodinElement "buildInstance" ;
+    ebcov:refines "buildInstance" ;
+    ebcov:guard "phase=unbuilt" ;
+    ebcov:guard "linkFailed=FALSE" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=unbuilt / linkFailed=FALSE / phase ≔ built / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA02Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructInstance_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=built⇔done=TRUE. Gluing invariant phase=built⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA02Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructInstance_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA03Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ModelConstructDone.bum" ;
+    ebcov:rodinElement "dispatchConstructDone" ;
+    ebcov:guard "phase=modelsReady" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: phase=modelsReady / phase ≔ dispatched. After every model has been initialized, xforms-model-construct-done is dispatched to each model."@en .
+
+xforms:EbA03Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ModelConstructDoneCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: machine-state modelsReady dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA03Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructDone_flag.bum" ;
+    ebcov:rodinElement "dispatchConstructDone" ;
+    ebcov:refines "dispatchConstructDone" ;
+    ebcov:guard "phase=modelsReady" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: phase=modelsReady / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA03Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructDone_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA03Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructDone_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA04Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "ModelConstructDoneUi.bum" ;
+    ebcov:rodinElement "createControl" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "instanceExisted=TRUE" ;
+    ebcov:guard "nodeExists=TRUE" ;
+    ebcov:action "phase ≔ created" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=pending / instanceExisted=TRUE / nodeExists=TRUE / phase ≔ created. When the referenced instance already existed and the binding selects a node, the control's user interface is created. The control stays distinct from the instance."@en .
+
+xforms:EbA04Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ModelConstructDoneUiCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: machine-state pending created. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA04Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "ModelConstructDoneUi_flag.bum" ;
+    ebcov:rodinElement "createControl" ;
+    ebcov:refines "createControl" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "instanceExisted=TRUE" ;
+    ebcov:guard "nodeExists=TRUE" ;
+    ebcov:action "phase ≔ created" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=pending / instanceExisted=TRUE / nodeExists=TRUE / phase ≔ created / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA04Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructDoneUi_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=created⇔done=TRUE. Gluing invariant phase=created⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA04Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelConstructDoneUi_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA05Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:clauseNumber "4-2-3-the-xforms-ready-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Ready.bum" ;
+    ebcov:rodinElement "dispatchReady" ;
+    ebcov:guard "phase=controlsReady" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadyEvent; carrier: none; class: Transition; claim: phase=controlsReady / phase ≔ ready. After every control has been initialized and every construct-done notification has been processed, xforms-ready is dispatched. Its default action does nothing further."@en .
+
+xforms:EbA05Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ReadyCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadyEvent; carrier: none; class: Transition; claim: machine-state controlsReady ready. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA05Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:clauseNumber "4-2-3-the-xforms-ready-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Ready_flag.bum" ;
+    ebcov:rodinElement "dispatchReady" ;
+    ebcov:refines "dispatchReady" ;
+    ebcov:guard "phase=controlsReady" ;
+    ebcov:action "phase ≔ ready" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadyEvent; carrier: none; class: Transition; claim: phase=controlsReady / phase ≔ ready / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA05Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Ready_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadyEvent; carrier: none; class: Transition; claim: phase=ready⇔done=TRUE. Gluing invariant phase=ready⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA05Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Ready_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadyEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA06Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ModelDestruct.bum" ;
+    ebcov:rodinElement "dispatchDestruct" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ shutdown" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelDestructEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ shutdown. A live processor dispatches xforms-model-destruct to advise of imminent shutdown from a user action, from load, or from submission. The default action does nothing further."@en .
+
+xforms:EbA06Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ModelDestructCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelDestructEvent; carrier: none; class: Transition; claim: machine-state live shutdown. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA06Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelDestruct_flag.bum" ;
+    ebcov:rodinElement "dispatchDestruct" ;
+    ebcov:refines "dispatchDestruct" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ shutdown" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelDestructEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ shutdown / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA06Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelDestruct_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelDestructEvent; carrier: none; class: Transition; claim: phase=shutdown⇔done=TRUE. Gluing invariant phase=shutdown⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA06Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-4-the-xforms-model-destruct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ModelDestruct_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelDestructEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA07Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Rebuild.bum" ;
+    ebcov:rodinElement "rebuild" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "duplicateBind=FALSE" ;
+    ebcov:action "phase ≔ rebuilt" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: phase=due / duplicateBind=FALSE / phase ≔ rebuilt. A rebuild request finishes with computational dependencies rebuilt and the change list primed for a full recalculation, and only when no node already holds the same model item property from an earlier bind. That duplicate is the binding-exception guard, not a second carrier."@en .
+
+xforms:EbA07Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RebuildCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: machine-state due rebuilt. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA07Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Rebuild_flag.bum" ;
+    ebcov:rodinElement "rebuild" ;
+    ebcov:refines "rebuild" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "duplicateBind=FALSE" ;
+    ebcov:action "phase ≔ rebuilt" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: phase=due / duplicateBind=FALSE / phase ≔ rebuilt / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA07Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Rebuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: phase=rebuilt⇔done=TRUE. Gluing invariant phase=rebuilt⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA07Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Rebuild_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA07Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Rebuild_flag.bum" ;
+    ebcov:rodinElement "rebuildFromReset" ;
+    ebcov:refines "rebuild" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "duplicateBind=FALSE" ;
+    ebcov:guard "fromReset=TRUE" ;
+    ebcov:action "phase ≔ rebuilt" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: phase=due / duplicateBind=FALSE / fromReset=TRUE / phase ≔ rebuilt / done ≔ TRUE. Reset dispatches rebuild after restoring the post-ready instance. The completion is the same rebuilt state."@en .
+
+xforms:EbA07Extra2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Rebuild_flag.bum" ;
+    ebcov:rodinElement "rebuildDeferred" ;
+    ebcov:refines "rebuild" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "duplicateBind=FALSE" ;
+    ebcov:guard "deferred=TRUE" ;
+    ebcov:action "phase ≔ rebuilt" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RebuildEvent; carrier: none; class: Transition; claim: phase=due / duplicateBind=FALSE / deferred=TRUE / phase ≔ rebuilt / done ≔ TRUE. Deferred update dispatches rebuild when that flag is set, then clears it. The completion is the same rebuilt state."@en .
+
+xforms:EbA08Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Recalculate.bum" ;
+    ebcov:rodinElement "recalculate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "circular=FALSE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: phase=due / circular=FALSE / phase ≔ matched. A recalculation request finishes with instance values matching their calculate constraints and with computed model item properties resolved, and only when no compute in the change list is circular. The circular case is the compute-exception guard, not a second carrier."@en .
+
+xforms:EbA08Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RecalculateCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: machine-state due matched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA08Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Recalculate_flag.bum" ;
+    ebcov:rodinElement "recalculate" ;
+    ebcov:refines "recalculate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "circular=FALSE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: phase=due / circular=FALSE / phase ≔ matched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA08Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Recalculate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: phase=matched⇔done=TRUE. Gluing invariant phase=matched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA08Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Recalculate_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA08Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-7-sequence-value-change" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Recalculate_flag.bum" ;
+    ebcov:rodinElement "recalculateInSequence" ;
+    ebcov:refines "recalculate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "circular=FALSE" ;
+    ebcov:guard "sequenced=TRUE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: phase=due / circular=FALSE / sequenced=TRUE / phase ≔ matched / done ≔ TRUE. A value-change sequence enables recalculate after the new value is in the instance. The completion is the same matched state."@en .
+
+xforms:EbA08Extra2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Recalculate_flag.bum" ;
+    ebcov:rodinElement "recalculateDeferred" ;
+    ebcov:refines "recalculate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "circular=FALSE" ;
+    ebcov:guard "deferred=TRUE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: phase=due / circular=FALSE / deferred=TRUE / phase ≔ matched / done ≔ TRUE. Deferred update dispatches recalculate when that flag is set. The completion is the same matched state."@en .
+
+xforms:EbA09Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Revalidate.bum" ;
+    ebcov:rodinElement "revalidate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=due / phase ≔ checked. A revalidation request finishes with every instance node in the model checked against the validity conditions."@en .
+
+xforms:EbA09Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RevalidateCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: machine-state due checked. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA09Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Revalidate_flag.bum" ;
+    ebcov:rodinElement "revalidate" ;
+    ebcov:refines "revalidate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=due / phase ≔ checked / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA09Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Revalidate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=checked⇔done=TRUE. Gluing invariant phase=checked⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA09Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Revalidate_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA09Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-7-sequence-value-change" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Revalidate_flag.bum" ;
+    ebcov:rodinElement "revalidateInSequence" ;
+    ebcov:refines "revalidate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "sequenced=TRUE" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=due / sequenced=TRUE / phase ≔ checked / done ≔ TRUE. A value-change sequence enables revalidate after recalculate. The completion is the same checked state."@en .
+
+xforms:EbA09Extra2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Revalidate_flag.bum" ;
+    ebcov:rodinElement "revalidateDeferred" ;
+    ebcov:refines "revalidate" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "deferred=TRUE" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=due / deferred=TRUE / phase ≔ checked / done ≔ TRUE. Deferred update dispatches revalidate when that flag is set. The completion is the same checked state."@en .
+
+xforms:EbA10Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RevalidateMarkValid.bum" ;
+    ebcov:rodinElement "markValid" ;
+    ebcov:guard "phase=changed" ;
+    ebcov:guard "becameValid=TRUE" ;
+    ebcov:action "phase ≔ marked" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=changed / becameValid=TRUE / phase ≔ marked. When a node's validity changes from invalid to valid, revalidation marks xforms-valid and unmarks xforms-invalid."@en .
+
+xforms:EbA10Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RevalidateMarkValidCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: machine-state changed marked. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA10Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevalidateMarkValid_flag.bum" ;
+    ebcov:rodinElement "markValid" ;
+    ebcov:refines "markValid" ;
+    ebcov:guard "phase=changed" ;
+    ebcov:guard "becameValid=TRUE" ;
+    ebcov:action "phase ≔ marked" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=changed / becameValid=TRUE / phase ≔ marked / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA10Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevalidateMarkValid_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: phase=marked⇔done=TRUE. Gluing invariant phase=marked⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA10Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevalidateMarkValid_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA11Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Refresh.bum" ;
+    ebcov:rodinElement "refresh" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ reflected" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: phase=due / phase ≔ reflected. A refresh request finishes with the user interface reflecting instance values, validity, and model item properties, as if every UI expression had been reevaluated."@en .
+
+xforms:EbA11Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RefreshCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: machine-state due reflected. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA11Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Refresh_flag.bum" ;
+    ebcov:rodinElement "refresh" ;
+    ebcov:refines "refresh" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ reflected" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: phase=due / phase ≔ reflected / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA11Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Refresh_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: phase=reflected⇔done=TRUE. Gluing invariant phase=reflected⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA11Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Refresh_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA11Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-7-sequence-value-change" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Refresh_flag.bum" ;
+    ebcov:rodinElement "refreshInSequence" ;
+    ebcov:refines "refresh" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "sequenced=TRUE" ;
+    ebcov:action "phase ≔ reflected" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: phase=due / sequenced=TRUE / phase ≔ reflected / done ≔ TRUE. A value-change sequence enables refresh after revalidate. The completion is the same reflected state."@en .
+
+xforms:EbA11Extra2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Refresh_flag.bum" ;
+    ebcov:rodinElement "refreshDeferred" ;
+    ebcov:refines "refresh" ;
+    ebcov:guard "phase=due" ;
+    ebcov:guard "deferred=TRUE" ;
+    ebcov:action "phase ≔ reflected" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Transition; claim: phase=due / deferred=TRUE / phase ≔ reflected / done ≔ TRUE. Deferred update dispatches refresh when that flag is set. The completion is the same reflected state."@en .
+
+xforms:EbA12Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rodinComponent "Reset.bum" ;
+    ebcov:rodinElement "reset" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ restored" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ResetEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=due / phase ≔ restored. Reset restores instance data to the tree and values it had immediately after xforms-ready. The instance stays distinct from the notification."@en .
+
+xforms:EbA12Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ResetCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ResetEvent; carrier: none; class: Transition; claim: machine-state due restored. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA12Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rodinComponent "Reset_flag.bum" ;
+    ebcov:rodinElement "reset" ;
+    ebcov:refines "reset" ;
+    ebcov:guard "phase=due" ;
+    ebcov:action "phase ≔ restored" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ResetEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=due / phase ≔ restored / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA12Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Reset_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ResetEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: phase=restored⇔done=TRUE. Gluing invariant phase=restored⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA12Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-5-the-xforms-reset-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Reset_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ResetEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA13Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "NextControl.bum" ;
+    ebcov:rodinElement "moveNext" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:guard "hasNext=TRUE" ;
+    ebcov:action "phase ≔ moved" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=placed / hasNext=TRUE / phase ≔ moved. When another navigable control follows the current one, xforms-next moves focus to it in navigation order."@en .
+
+xforms:EbA13Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "NextControlCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: none; class: Transition; claim: machine-state placed moved. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA13Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "NextControl_flag.bum" ;
+    ebcov:rodinElement "moveNext" ;
+    ebcov:refines "moveNext" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:guard "hasNext=TRUE" ;
+    ebcov:action "phase ≔ moved" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=placed / hasNext=TRUE / phase ≔ moved / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA13Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NextControl_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=moved⇔done=TRUE. Gluing invariant phase=moved⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA13Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NextControl_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA14Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "PreviousControl.bum" ;
+    ebcov:rodinElement "movePrevious" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:guard "hasPrevious=TRUE" ;
+    ebcov:action "phase ≔ moved" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#PreviousEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=placed / hasPrevious=TRUE / phase ≔ moved. When another navigable control precedes the current one, xforms-previous moves focus to it in navigation order."@en .
+
+xforms:EbA14Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PreviousControlCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#PreviousEvent; carrier: none; class: Transition; claim: machine-state placed moved. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA14Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "PreviousControl_flag.bum" ;
+    ebcov:rodinElement "movePrevious" ;
+    ebcov:refines "movePrevious" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:guard "hasPrevious=TRUE" ;
+    ebcov:action "phase ≔ moved" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#PreviousEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=placed / hasPrevious=TRUE / phase ≔ moved / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA14Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PreviousControl_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#PreviousEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=moved⇔done=TRUE. Gluing invariant phase=moved⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA14Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PreviousControl_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#PreviousEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA15Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "Focus.bum" ;
+    ebcov:rodinElement "giveFocus" ;
+    ebcov:guard "phase=unfocused" ;
+    ebcov:guard "relevant=TRUE" ;
+    ebcov:action "phase ≔ focused" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=unfocused / relevant=TRUE / phase ≔ focused. Focus is given to the target control when that control is relevant and can accept focus. The control stays distinct from the notification."@en .
+
+xforms:EbA15Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FocusCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: none; class: Transition; claim: machine-state unfocused focused. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA15Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rodinComponent "Focus_flag.bum" ;
+    ebcov:rodinElement "giveFocus" ;
+    ebcov:refines "giveFocus" ;
+    ebcov:guard "phase=unfocused" ;
+    ebcov:guard "relevant=TRUE" ;
+    ebcov:action "phase ≔ focused" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=unfocused / relevant=TRUE / phase ≔ focused / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA15Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Focus_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: phase=focused⇔done=TRUE. Gluing invariant phase=focused⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA15Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Focus_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA16Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:Help ;
+    ebcov:rodinComponent "Help.bum" ;
+    ebcov:rodinElement "showHelp" ;
+    ebcov:guard "phase=requested" ;
+    ebcov:guard "supplied=TRUE" ;
+    ebcov:action "phase ≔ shown" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Help; class: Transition; claim: phase=requested / supplied=TRUE / phase ≔ shown. When the control has a help child, xforms-help displays the message built from that child."@en .
+
+xforms:EbA16Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HelpCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: none; class: Transition; claim: machine-state requested shown. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA16Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:Help ;
+    ebcov:rodinComponent "Help_flag.bum" ;
+    ebcov:rodinElement "showHelp" ;
+    ebcov:refines "showHelp" ;
+    ebcov:guard "phase=requested" ;
+    ebcov:guard "supplied=TRUE" ;
+    ebcov:action "phase ≔ shown" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Help; class: Transition; claim: phase=requested / supplied=TRUE / phase ≔ shown / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA16Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Help_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Help; class: Transition; claim: phase=shown⇔done=TRUE. Gluing invariant phase=shown⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA16Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Help_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA17Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:Hint ;
+    ebcov:rodinComponent "Hint.bum" ;
+    ebcov:rodinElement "showHint" ;
+    ebcov:guard "phase=requested" ;
+    ebcov:guard "supplied=TRUE" ;
+    ebcov:action "phase ≔ shown" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HintEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Hint; class: Transition; claim: phase=requested / supplied=TRUE / phase ≔ shown. When the control has a hint child, xforms-hint displays the message built from that child."@en .
+
+xforms:EbA17Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HintCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HintEvent; carrier: none; class: Transition; claim: machine-state requested shown. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA17Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:Hint ;
+    ebcov:rodinComponent "Hint_flag.bum" ;
+    ebcov:rodinElement "showHint" ;
+    ebcov:refines "showHint" ;
+    ebcov:guard "phase=requested" ;
+    ebcov:guard "supplied=TRUE" ;
+    ebcov:action "phase ≔ shown" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HintEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Hint; class: Transition; claim: phase=requested / supplied=TRUE / phase ≔ shown / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA17Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Hint_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HintEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Hint; class: Transition; claim: phase=shown⇔done=TRUE. Gluing invariant phase=shown⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA17Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Hint_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HintEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA18Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InsertEvent.bum" ;
+    ebcov:rodinElement "dispatchInsert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "succeeded=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InsertEvent; carrier: none; class: Transition; claim: phase=pending / succeeded=TRUE / phase ≔ dispatched. After a successful insert, xforms-insert is dispatched. Its default action does nothing further."@en .
+
+xforms:EbA18Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "InsertEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InsertEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA18Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InsertEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchInsert" ;
+    ebcov:refines "dispatchInsert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "succeeded=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InsertEvent; carrier: none; class: Transition; claim: phase=pending / succeeded=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA18Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InsertEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InsertEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA18Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-1-the-xforms-insert-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InsertEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InsertEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA19Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DeleteEvent.bum" ;
+    ebcov:rodinElement "dispatchDelete" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "succeeded=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeleteEvent; carrier: none; class: Transition; claim: phase=pending / succeeded=TRUE / phase ≔ dispatched. After a successful delete, xforms-delete is dispatched. Its default action does nothing further."@en .
+
+xforms:EbA19Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DeleteEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeleteEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA19Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchDelete" ;
+    ebcov:refines "dispatchDelete" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "succeeded=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeleteEvent; carrier: none; class: Transition; claim: phase=pending / succeeded=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA19Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeleteEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA19Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-2-the-xforms-delete-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeleteEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA20Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ValueChanged.bum" ;
+    ebcov:rodinElement "dispatchValueChanged" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked because its value changed receives xforms-value-changed. The value change itself happens before this notification."@en .
+
+xforms:EbA20Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ValueChangedCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA20Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValueChanged_flag.bum" ;
+    ebcov:rodinElement "dispatchValueChanged" ;
+    ebcov:refines "dispatchValueChanged" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA20Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValueChanged_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA20Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValueChanged_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA21Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ValidEvent.bum" ;
+    ebcov:rodinElement "dispatchValid" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValidEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked valid receives xforms-valid. The default action does nothing further."@en .
+
+xforms:EbA21Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ValidEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValidEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA21Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchValid" ;
+    ebcov:refines "dispatchValid" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValidEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA21Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValidEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA21Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-4-the-xforms-valid-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValidEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA22Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InvalidEvent.bum" ;
+    ebcov:rodinElement "dispatchInvalid" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InvalidEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked invalid receives xforms-invalid. The default action does nothing further."@en .
+
+xforms:EbA22Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "InvalidEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InvalidEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA22Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InvalidEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchInvalid" ;
+    ebcov:refines "dispatchInvalid" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InvalidEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA22Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InvalidEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InvalidEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA22Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-5-the-xforms-invalid-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InvalidEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InvalidEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA23Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ReadonlyEvent.bum" ;
+    ebcov:rodinElement "dispatchReadonly" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadonlyEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked readonly receives xforms-readonly. The default action does nothing further."@en .
+
+xforms:EbA23Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ReadonlyEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadonlyEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA23Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadonlyEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchReadonly" ;
+    ebcov:refines "dispatchReadonly" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadonlyEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA23Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadonlyEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadonlyEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA23Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-6-the-xforms-readonly-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadonlyEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadonlyEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA24Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ReadwriteEvent.bum" ;
+    ebcov:rodinElement "dispatchReadwrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadwriteEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked read-write receives xforms-readwrite. The default action does nothing further."@en .
+
+xforms:EbA24Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ReadwriteEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadwriteEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA24Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadwriteEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchReadwrite" ;
+    ebcov:refines "dispatchReadwrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadwriteEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA24Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadwriteEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadwriteEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA24Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-7-the-xforms-readwrite-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReadwriteEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ReadwriteEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA25Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RequiredEvent.bum" ;
+    ebcov:rodinElement "dispatchRequired" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RequiredEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked required receives xforms-required. The default action does nothing further."@en .
+
+xforms:EbA25Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RequiredEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RequiredEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA25Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RequiredEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchRequired" ;
+    ebcov:refines "dispatchRequired" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RequiredEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA25Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RequiredEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RequiredEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA25Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-8-the-xforms-required-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RequiredEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RequiredEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA26Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OptionalEvent.bum" ;
+    ebcov:rodinElement "dispatchOptional" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OptionalEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked optional receives xforms-optional. The default action does nothing further."@en .
+
+xforms:EbA26Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OptionalEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OptionalEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA26Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OptionalEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchOptional" ;
+    ebcov:refines "dispatchOptional" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OptionalEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA26Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OptionalEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OptionalEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA26Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-9-the-xforms-optional-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OptionalEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OptionalEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA27Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EnabledEvent.bum" ;
+    ebcov:rodinElement "dispatchEnabled" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#EnabledEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked enabled receives xforms-enabled. The default action does nothing further."@en .
+
+xforms:EbA27Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EnabledEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#EnabledEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA27Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EnabledEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchEnabled" ;
+    ebcov:refines "dispatchEnabled" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#EnabledEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA27Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EnabledEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#EnabledEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA27Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-10-the-xforms-enabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EnabledEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#EnabledEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA28Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DisabledEvent.bum" ;
+    ebcov:rodinElement "dispatchDisabled" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DisabledEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched. During refresh, a node marked disabled receives xforms-disabled. The default action does nothing further."@en .
+
+xforms:EbA28Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DisabledEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DisabledEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA28Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisabledEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchDisabled" ;
+    ebcov:refines "dispatchDisabled" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "marked=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DisabledEvent; carrier: none; class: Transition; claim: phase=pending / marked=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA28Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisabledEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DisabledEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA28Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-11-the-xforms-disabled-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisabledEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DisabledEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA29Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-12-the-domactivate-event" ;
+    ebcov:clauseNumber "4-6-4-for-trigger-controls" ;
+    ebcov:clauseNumber "4-6-8-sequence-activating-a-trigger" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DomActivate.bum" ;
+    ebcov:rodinElement "dispatchActivate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "requested=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomActivateEvent; carrier: none; class: Transition; claim: phase=pending / requested=TRUE / phase ≔ dispatched. A default-action request dispatches DOMActivate. Activating a trigger is this same notification."@en .
+
+xforms:EbA29Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-12-the-domactivate-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DomActivateCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomActivateEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA29Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-12-the-domactivate-event" ;
+    ebcov:clauseNumber "4-6-4-for-trigger-controls" ;
+    ebcov:clauseNumber "4-6-8-sequence-activating-a-trigger" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomActivate_flag.bum" ;
+    ebcov:rodinElement "dispatchActivate" ;
+    ebcov:refines "dispatchActivate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "requested=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomActivateEvent; carrier: none; class: Transition; claim: phase=pending / requested=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA29Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-12-the-domactivate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomActivate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomActivateEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA29Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-12-the-domactivate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomActivate_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomActivateEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA30Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DomFocusIn.bum" ;
+    ebcov:rodinElement "dispatchFocusIn" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "received=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusInEvent; carrier: none; class: Transition; claim: phase=pending / received=TRUE / phase ≔ dispatched. A control that has received focus dispatches DOMFocusIn. The default action does nothing further."@en .
+
+xforms:EbA30Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DomFocusInCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusInEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA30Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusIn_flag.bum" ;
+    ebcov:rodinElement "dispatchFocusIn" ;
+    ebcov:refines "dispatchFocusIn" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "received=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusInEvent; carrier: none; class: Transition; claim: phase=pending / received=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA30Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusIn_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusInEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA30Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-13-the-domfocusin-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusIn_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusInEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA31Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DomFocusOut.bum" ;
+    ebcov:rodinElement "dispatchFocusOut" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "lost=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusOutEvent; carrier: none; class: Transition; claim: phase=pending / lost=TRUE / phase ≔ dispatched. A control that has lost focus dispatches DOMFocusOut. The default action does nothing further."@en .
+
+xforms:EbA31Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DomFocusOutCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusOutEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA31Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusOut_flag.bum" ;
+    ebcov:rodinElement "dispatchFocusOut" ;
+    ebcov:refines "dispatchFocusOut" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "lost=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusOutEvent; carrier: none; class: Transition; claim: phase=pending / lost=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA31Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusOut_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusOutEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA31Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-14-the-domfocusout-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DomFocusOut_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DomFocusOutEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA32Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:clauseNumber "4-6-6-sequence-selection-without-value-change" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SelectEvent.bum" ;
+    ebcov:rodinElement "dispatchSelect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "becameSelected=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SelectEvent; carrier: none; class: Transition; claim: phase=pending / becameSelected=TRUE / phase ≔ dispatched. An item or case that has become selected dispatches xforms-select. The default action does nothing further."@en .
+
+xforms:EbA32Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SelectEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA32Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:clauseNumber "4-6-6-sequence-selection-without-value-change" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SelectEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchSelect" ;
+    ebcov:refines "dispatchSelect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "becameSelected=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SelectEvent; carrier: none; class: Transition; claim: phase=pending / becameSelected=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA32Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SelectEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SelectEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA32Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SelectEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SelectEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA33Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:clauseNumber "4-6-6-sequence-selection-without-value-change" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DeselectEvent.bum" ;
+    ebcov:rodinElement "dispatchDeselect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "becameDeselected=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeselectEvent; carrier: none; class: Transition; claim: phase=pending / becameDeselected=TRUE / phase ≔ dispatched. An item or case that has become deselected dispatches xforms-deselect. The default action does nothing further."@en .
+
+xforms:EbA33Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DeselectEventCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeselectEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA33Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:clauseNumber "4-6-6-sequence-selection-without-value-change" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeselectEvent_flag.bum" ;
+    ebcov:rodinElement "dispatchDeselect" ;
+    ebcov:refines "dispatchDeselect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "becameDeselected=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeselectEvent; carrier: none; class: Transition; claim: phase=pending / becameDeselected=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA33Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeselectEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeselectEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA33Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-15-the-xforms-select-and-xforms-deselect-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeselectEvent_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#DeselectEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA34Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InRange.bum" ;
+    ebcov:rodinElement "dispatchInRange" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "representable=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InRangeEvent; carrier: none; class: Transition; claim: phase=pending / representable=TRUE / phase ≔ dispatched. When a changed value becomes representable by its control, xforms-in-range is dispatched."@en .
+
+xforms:EbA34Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "InRangeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InRangeEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA34Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InRange_flag.bum" ;
+    ebcov:rodinElement "dispatchInRange" ;
+    ebcov:refines "dispatchInRange" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "representable=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InRangeEvent; carrier: none; class: Transition; claim: phase=pending / representable=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA34Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InRange_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InRangeEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA34Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-16-the-xforms-in-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InRange_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#InRangeEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA35Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OutOfRange.bum" ;
+    ebcov:rodinElement "dispatchOutOfRange" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "representable=FALSE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutOfRangeEvent; carrier: none; class: Transition; claim: phase=pending / representable=FALSE / phase ≔ dispatched. When a changed value is not representable by its control, xforms-out-of-range is dispatched."@en .
+
+xforms:EbA35Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OutOfRangeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutOfRangeEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA35Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OutOfRange_flag.bum" ;
+    ebcov:rodinElement "dispatchOutOfRange" ;
+    ebcov:refines "dispatchOutOfRange" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "representable=FALSE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutOfRangeEvent; carrier: none; class: Transition; claim: phase=pending / representable=FALSE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA35Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OutOfRange_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutOfRangeEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA35Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-17-the-xforms-out-of-range-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OutOfRange_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutOfRangeEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA36Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ScrollFirst.bum" ;
+    ebcov:rodinElement "dispatchScrollFirst" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "belowFirst=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollFirstEvent; carrier: none; class: Transition; claim: phase=pending / belowFirst=TRUE / phase ≔ dispatched. A setindex attempt below the first row dispatches xforms-scroll-first. The default action does nothing further."@en .
+
+xforms:EbA36Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScrollFirstCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollFirstEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA36Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollFirst_flag.bum" ;
+    ebcov:rodinElement "dispatchScrollFirst" ;
+    ebcov:refines "dispatchScrollFirst" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "belowFirst=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollFirstEvent; carrier: none; class: Transition; claim: phase=pending / belowFirst=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA36Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollFirst_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollFirstEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA36Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollFirst_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollFirstEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA37Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ScrollLast.bum" ;
+    ebcov:rodinElement "dispatchScrollLast" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "aboveLast=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollLastEvent; carrier: none; class: Transition; claim: phase=pending / aboveLast=TRUE / phase ≔ dispatched. A setindex attempt above the last row dispatches xforms-scroll-last. The default action does nothing further."@en .
+
+xforms:EbA37Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScrollLastCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollLastEvent; carrier: none; class: Transition; claim: machine-state pending dispatched. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA37Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollLast_flag.bum" ;
+    ebcov:rodinElement "dispatchScrollLast" ;
+    ebcov:refines "dispatchScrollLast" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "aboveLast=TRUE" ;
+    ebcov:action "phase ≔ dispatched" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollLastEvent; carrier: none; class: Transition; claim: phase=pending / aboveLast=TRUE / phase ≔ dispatched / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA37Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollLast_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollLastEvent; carrier: none; class: Transition; claim: phase=dispatched⇔done=TRUE. Gluing invariant phase=dispatched⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA37Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-18-the-xforms-scroll-first-and-xforms-scroll-last-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ScrollLast_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ScrollLastEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA38Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    ebcov:clauseNumber "4-5-error-indications" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "BindingException.bum" ;
+    ebcov:rodinElement "haltBinding" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#BindingExceptionEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ halted. An illegal binding, or an id reference that does not identify its target, dispatches xforms-binding-exception and halts processing."@en .
+
+xforms:EbA38Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BindingExceptionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#BindingExceptionEvent; carrier: none; class: Transition; claim: machine-state live halted. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA38Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    ebcov:clauseNumber "4-5-error-indications" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BindingException_flag.bum" ;
+    ebcov:rodinElement "haltBinding" ;
+    ebcov:refines "haltBinding" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#BindingExceptionEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ halted / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA38Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BindingException_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#BindingExceptionEvent; carrier: none; class: Transition; claim: phase=halted⇔done=TRUE. Gluing invariant phase=halted⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA38Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-1-the-xforms-binding-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BindingException_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#BindingExceptionEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA39Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ComputeException.bum" ;
+    ebcov:rodinElement "haltCompute" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ halted. A circular compute that depends on a changed node, or any other model-item evaluation failure, dispatches xforms-compute-exception and halts processing."@en .
+
+xforms:EbA39Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputeExceptionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Transition; claim: machine-state live halted. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA39Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ComputeException_flag.bum" ;
+    ebcov:rodinElement "haltCompute" ;
+    ebcov:refines "haltCompute" ;
+    ebcov:guard "phase=live" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Transition; claim: phase=live / phase ≔ halted / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA39Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ComputeException_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Transition; claim: phase=halted⇔done=TRUE. Gluing invariant phase=halted⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA39Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ComputeException_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA40Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "VersionException.bum" ;
+    ebcov:rodinElement "haltVersion" ;
+    ebcov:guard "phase=starting" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#VersionExceptionEvent; carrier: none; class: Transition; claim: phase=starting / phase ≔ halted. Failure of the model version check dispatches xforms-version-exception and halts processing before user interface construction."@en .
+
+xforms:EbA40Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "VersionExceptionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#VersionExceptionEvent; carrier: none; class: Transition; claim: machine-state starting halted. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA40Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VersionException_flag.bum" ;
+    ebcov:rodinElement "haltVersion" ;
+    ebcov:refines "haltVersion" ;
+    ebcov:guard "phase=starting" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#VersionExceptionEvent; carrier: none; class: Transition; claim: phase=starting / phase ≔ halted / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA40Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VersionException_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#VersionExceptionEvent; carrier: none; class: Transition; claim: phase=halted⇔done=TRUE. Gluing invariant phase=halted⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA40Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-3-the-xforms-version-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VersionException_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#VersionExceptionEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA41Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LinkException.bum" ;
+    ebcov:rodinElement "haltLink" ;
+    ebcov:guard "phase=linking" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#LinkExceptionEvent; carrier: none; class: Transition; claim: phase=linking / phase ≔ halted. Failure to traverse a link that form processing requires, including a schema or instance document, dispatches xforms-link-exception and halts processing."@en .
+
+xforms:EbA41Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LinkExceptionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#LinkExceptionEvent; carrier: none; class: Transition; claim: machine-state linking halted. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA41Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkException_flag.bum" ;
+    ebcov:rodinElement "haltLink" ;
+    ebcov:refines "haltLink" ;
+    ebcov:guard "phase=linking" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#LinkExceptionEvent; carrier: none; class: Transition; claim: phase=linking / phase ≔ halted / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA41Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkException_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#LinkExceptionEvent; carrier: none; class: Transition; claim: phase=halted⇔done=TRUE. Gluing invariant phase=halted⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA41Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-4-the-xforms-link-exception-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LinkException_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#LinkExceptionEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA42Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    ebcov:clauseNumber "4-6-2-for-output-controls" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:Output ;
+    ebcov:rodinComponent "OutputError.bum" ;
+    ebcov:rodinElement "dispatchOutputError" ;
+    ebcov:guard "phase=failed" ;
+    ebcov:action "phase ≔ notified" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutputErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Output; class: Transition; claim: phase=failed / phase ≔ notified. When an output cannot render or update its content, xforms-output-error is dispatched. Processing does not halt."@en .
+
+xforms:EbA42Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OutputErrorCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutputErrorEvent; carrier: none; class: Transition; claim: machine-state failed notified. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA42Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    ebcov:clauseNumber "4-6-2-for-output-controls" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:Output ;
+    ebcov:rodinComponent "OutputError_flag.bum" ;
+    ebcov:rodinElement "dispatchOutputError" ;
+    ebcov:refines "dispatchOutputError" ;
+    ebcov:guard "phase=failed" ;
+    ebcov:action "phase ≔ notified" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutputErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Output; class: Transition; claim: phase=failed / phase ≔ notified / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA42Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OutputError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutputErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Output; class: Transition; claim: phase=notified⇔done=TRUE. Gluing invariant phase=notified⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA42Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-5-the-xforms-output-error-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OutputError_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#OutputErrorEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA43Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:clauseNumber "4-3-9-the-xforms-submit-event" ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitStart.bum" ;
+    ebcov:rodinElement "startSubmit" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "inProgress=FALSE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "inProgress ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=idle / inProgress=FALSE / phase ≔ started / inProgress ≔ TRUE. When no submission is in progress for this submission element, the default action of xforms-submit starts one submission run. The run stays distinct from the submission element."@en .
+
+xforms:EbA43Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitStartCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Transition; claim: machine-state idle started. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA43Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:clauseNumber "4-3-9-the-xforms-submit-event" ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitStart_flag.bum" ;
+    ebcov:rodinElement "startSubmit" ;
+    ebcov:refines "startSubmit" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "inProgress=FALSE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "inProgress ≔ TRUE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=idle / inProgress=FALSE / phase ≔ started / inProgress ≔ TRUE / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA43Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitStart_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=started⇔done=TRUE. Gluing invariant phase=started⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA43Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitStart_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA43Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-5-for-submit-controls" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitStart_flag.bum" ;
+    ebcov:rodinElement "startFromControl" ;
+    ebcov:refines "startSubmit" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "inProgress=FALSE" ;
+    ebcov:guard "fromControl=TRUE" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "inProgress ≔ TRUE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=idle / inProgress=FALSE / fromControl=TRUE / phase ≔ started / inProgress ≔ TRUE / done ≔ TRUE. Activating a submit control starts this same submission run after the trigger sequence."@en .
+
+xforms:EbA44Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError.bum" ;
+    ebcov:rodinElement "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / phase ≔ indicated. A submit whose default action cannot continue indicates xforms-submit-error and stops that attempt. The error notification stays a separate event."@en .
+
+xforms:EbA44Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitIndicateErrorCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Transition; claim: machine-state attempt indicated. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA44Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateError" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / phase ≔ indicated / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA44Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=indicated⇔done=TRUE. Gluing invariant phase=indicated⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA44Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA44Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateInProgress" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / inProgress=TRUE / phase ≔ indicated / done ≔ TRUE. A second xforms-submit while a run is already in progress indicates submit-error with error-type submission-in-progress."@en .
+
+xforms:EbA44Extra2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateNoData" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "noData=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / noData=TRUE / phase ≔ indicated / done ≔ TRUE. An empty binding, or a binding that is not an element or a document root, indicates submit-error with error-type no-data."@en .
+
+xforms:EbA44Extra3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicatePruned" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "pruned=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / pruned=TRUE / phase ≔ indicated / done ≔ TRUE. When relevance pruning leaves no selected node, submit indicates submit-error with error-type no-data."@en .
+
+xforms:EbA44Extra4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateInvalid" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "invalidData=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / invalidData=TRUE / phase ≔ indicated / done ≔ TRUE. When validate is true and a selected node is invalid, submit indicates submit-error with error-type validation-error."@en .
+
+xforms:EbA44Extra5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateNoResource" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "noResource=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / noResource=TRUE / phase ≔ indicated / done ≔ TRUE. When no resource is specified, submit indicates submit-error with error-type resource-error."@en .
+
+xforms:EbA44Extra6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateParse" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "parseFailed=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / parseFailed=TRUE / phase ≔ indicated / done ≔ TRUE. When replace is instance and the XML body does not parse, submit indicates submit-error with error-type parse-error."@en .
+
+xforms:EbA44Extra7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateTarget" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "targetBad=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / targetBad=TRUE / phase ≔ indicated / done ≔ TRUE. When the replacement target is readonly or is not an element where an element is required, submit indicates submit-error with error-type target-error."@en .
+
+xforms:EbA44Extra8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitIndicateError_flag.bum" ;
+    ebcov:rodinElement "indicateMedia" ;
+    ebcov:refines "indicateError" ;
+    ebcov:guard "phase=attempt" ;
+    ebcov:guard "mediaRejected=TRUE" ;
+    ebcov:action "phase ≔ indicated" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=attempt / mediaRejected=TRUE / phase ≔ indicated / done ≔ TRUE. A success body whose media type cannot be applied for the chosen replace value indicates submit-error with error-type resource-error."@en .
+
+xforms:EbA45Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:clauseNumber "4-3-10-the-xforms-submit-serialize-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitSerializeDefault.bum" ;
+    ebcov:rodinElement "useDefaultSerialization" ;
+    ebcov:guard "phase=opened" ;
+    ebcov:guard "bodyEmpty=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=opened / bodyEmpty=TRUE / phase ≔ defaulted. When the submission-body string is still empty, xforms-submit-serialize leaves the submission on its normal serialization."@en .
+
+xforms:EbA45Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitSerializeDefaultCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: none; class: Transition; claim: machine-state opened defaulted. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA45Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:clauseNumber "4-3-10-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitSerializeDefault_flag.bum" ;
+    ebcov:rodinElement "useDefaultSerialization" ;
+    ebcov:refines "useDefaultSerialization" ;
+    ebcov:guard "phase=opened" ;
+    ebcov:guard "bodyEmpty=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=opened / bodyEmpty=TRUE / phase ≔ defaulted / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA45Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitSerializeDefault_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=defaulted⇔done=TRUE. Gluing invariant phase=defaulted⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA45Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitSerializeDefault_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA45Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitSerializeDefault_flag.bum" ;
+    ebcov:rodinElement "serializeAfterSubmit" ;
+    ebcov:refines "useDefaultSerialization" ;
+    ebcov:guard "phase=opened" ;
+    ebcov:guard "bodyEmpty=TRUE" ;
+    ebcov:guard "afterSubmit=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=opened / bodyEmpty=TRUE / afterSubmit=TRUE / phase ≔ defaulted / done ≔ TRUE. The submission sequence enables serialization after xforms-submit. An empty body still selects the normal serialization."@en .
+
+xforms:EbA46Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitSerializeBody.bum" ;
+    ebcov:rodinElement "useBodySerialization" ;
+    ebcov:guard "phase=opened" ;
+    ebcov:guard "bodyEmpty=FALSE" ;
+    ebcov:action "phase ≔ overridden" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=opened / bodyEmpty=FALSE / phase ≔ overridden. When event handlers have written a non-empty submission-body string, that string becomes the serialization of this run."@en .
+
+xforms:EbA46Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitSerializeBodyCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: none; class: Transition; claim: machine-state opened overridden. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA46Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitSerializeBody_flag.bum" ;
+    ebcov:rodinElement "useBodySerialization" ;
+    ebcov:refines "useBodySerialization" ;
+    ebcov:guard "phase=opened" ;
+    ebcov:guard "bodyEmpty=FALSE" ;
+    ebcov:action "phase ≔ overridden" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=opened / bodyEmpty=FALSE / phase ≔ overridden / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA46Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitSerializeBody_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=overridden⇔done=TRUE. Gluing invariant phase=overridden⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA46Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-3-the-xforms-submit-serialize-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitSerializeBody_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA47Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    ebcov:clauseNumber "4-4-19-the-xforms-submit-done-event" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitDone.bum" ;
+    ebcov:rodinElement "completeSubmit" ;
+    ebcov:guard "phase=started" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:action "phase ≔ completed" ;
+    ebcov:action "inProgress ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=started / inProgress=TRUE / phase ≔ completed / inProgress ≔ FALSE. Successful completion dispatches xforms-submit-done and the run is no longer in progress. The run stays distinct from the submission element."@en .
+
+xforms:EbA47Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitDoneCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: none; class: Transition; claim: machine-state started completed. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA47Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    ebcov:clauseNumber "4-4-19-the-xforms-submit-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitDone_flag.bum" ;
+    ebcov:rodinElement "completeSubmit" ;
+    ebcov:refines "completeSubmit" ;
+    ebcov:guard "phase=started" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:action "phase ≔ completed" ;
+    ebcov:action "inProgress ≔ FALSE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=started / inProgress=TRUE / phase ≔ completed / inProgress ≔ FALSE / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA47Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitDone_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=completed⇔done=TRUE. Gluing invariant phase=completed⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA47Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-4-the-xforms-submit-done-event" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitDone_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA47Extra1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitDone_flag.bum" ;
+    ebcov:rodinElement "completeAfterSerialize" ;
+    ebcov:refines "completeSubmit" ;
+    ebcov:guard "phase=started" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:guard "afterSerialize=TRUE" ;
+    ebcov:action "phase ≔ completed" ;
+    ebcov:action "inProgress ≔ FALSE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=started / inProgress=TRUE / afterSerialize=TRUE / phase ≔ completed / inProgress ≔ FALSE / done ≔ TRUE. After serialization, a success response that replaces nothing, or that successfully replaces instance or text, completes the run with xforms-submit-done."@en .
+
+xforms:EbA48Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "chargeForRecord" ;
+    ebcov:clauseNumber "4-5-6-the-xforms-submit-error-event" ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:status "machine" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitError.bum" ;
+    ebcov:rodinElement "failSubmit" ;
+    ebcov:guard "phase=failing" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "inProgress ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=failing / inProgress=TRUE / phase ≔ failed / inProgress ≔ FALSE. xforms-submit-error reports that the submission run failed, and the run is no longer in progress."@en .
+
+xforms:EbA48Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "chargeForRecord" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SubmitErrorCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitErrorEvent; carrier: none; class: Transition; claim: machine-state failing failed. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA48Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "chargeForRecord" ;
+    ebcov:clauseNumber "4-5-6-the-xforms-submit-error-event" ;
+    ebcov:clauseNumber "4-6-9-sequence-submission" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xforms:SubmissionRun ;
+    ebcov:rodinComponent "SubmitError_flag.bum" ;
+    ebcov:rodinElement "failSubmit" ;
+    ebcov:refines "failSubmit" ;
+    ebcov:guard "phase=failing" ;
+    ebcov:guard "inProgress=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "inProgress ≔ FALSE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=failing / inProgress=TRUE / phase ≔ failed / inProgress ≔ FALSE / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA48Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "chargeForRecord" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#SubmissionRun; class: Transition; claim: phase=failed⇔done=TRUE. Gluing invariant phase=failed⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA48Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "chargeForRecord" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SubmitError_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitErrorEvent; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA49Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ActionBegin.bum" ;
+    ebcov:rodinElement "beginOutermost" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ executing" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=idle / phase ≔ executing. Execution of an outermost action handler begins by putting the processor into the state of executing that handler. The execution stays distinct from the action element."@en .
+
+xforms:EbA49Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ActionBeginCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: machine-state idle executing. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA49Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionBegin_flag.bum" ;
+    ebcov:rodinElement "beginOutermost" ;
+    ebcov:refines "beginOutermost" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ executing" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=idle / phase ≔ executing / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA49Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionBegin_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=executing⇔done=TRUE. Gluing invariant phase=executing⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA49Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionBegin_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbA50Abstract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ActionEnd.bum" ;
+    ebcov:rodinElement "finishOutermost" ;
+    ebcov:guard "phase=executing" ;
+    ebcov:action "phase ≔ finished" ;
+    ebcov:action "deferredDone ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=executing / phase ≔ finished / deferredDone ≔ TRUE. When the outermost handler finishes, the processor leaves that state and performs deferred update: each set flag, in the order rebuild, recalculate, revalidate, refresh, is cleared and its event is dispatched."@en .
+
+xforms:EbA50Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ActionEndCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: machine-state executing finished. The phase partition is machine state for this development. It is not a gUFO class."@en .
+
+xforms:EbA50Concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionEnd_flag.bum" ;
+    ebcov:rodinElement "finishOutermost" ;
+    ebcov:refines "finishOutermost" ;
+    ebcov:guard "phase=executing" ;
+    ebcov:action "phase ≔ finished" ;
+    ebcov:action "deferredDone ≔ TRUE" ;
+    ebcov:action "done ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=executing / phase ≔ finished / deferredDone ≔ TRUE / done=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets done."@en .
+
+xforms:EbA50Glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionEnd_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: phase=finished⇔done=TRUE. Gluing invariant phase=finished⇔done=TRUE. The proof links the phase to the flag."@en .
+
+xforms:EbA50Flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActionEnd_flag.bum" ;
+    ebcov:rodinElement "done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: done=TRUE. The flag done records the after-state. It is not a new class."@en .
+
+xforms:EbR01 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-events-overview" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NotificationEvent; carrier: none; class: Classification; claim: enumeration. The overview table fixes each notification's name, cancelability, bubbling, and target kind. Those facts do not change from before the event to after it."@en .
+
+xforms:EbR02 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-initialization-events" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Undetermined; claim: unresolved. How the processor itself is requested to initialize is implementation dependent, so that request has no single after-state."@en .
+
+xforms:EbR03 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Loading XML Schemas during model construction yields schema components. This closure does not import the schema-structures ontology. The two model-construct machines are xforms:EbA01Abstract xforms:EbA02Abstract."@en .
+
+xforms:EbR04 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-the-xforms-model-construct-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructEvent; carrier: none; class: Undetermined; claim: unresolved. P3P initialization occurs only if applicable, and the edition does not choose a single after-state for it."@en .
+
+xforms:EbR05 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: default instance created. When the first control refers to an instance that does not yet exist, construct-done creates a default instance and a root instanceData element. Two machine rows already name this event: xforms:EbA03Abstract xforms:EbA04Abstract."@en .
+
+xforms:EbR06 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: treated as non-relevant. When the instance existed but the binding selects no node, the control behaves as if relevant were false. Two machine rows already name this event: xforms:EbA03Abstract xforms:EbA04Abstract."@en .
+
+xforms:EbR07 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-the-xforms-model-construct-done-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ModelConstructDoneEvent; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. A binding name that is not a QName halts with a binding exception. The expanded-name test is not in this closure. The halt itself is the binding-exception machine."@en .
+
+xforms:EbR08 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-1-the-xforms-rebuild-event" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order. Child bind elements are processed with their parent, and the binds co-exist as parts of the model. That containment is not a phase."@en .
+
+xforms:EbR09 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-2-the-xforms-recalculate-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RecalculateEvent; carrier: none; class: Transition; claim: variant rejected. Each compute is recalculated once, after the computes it depends on, and a self-dependent compute that is also in the change list is the compute exception. Stating that order needs a variant, which this family's translator rejects. The completion post-condition is the recalculate machine."@en .
+
+xforms:EbR10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality. A node is valid exactly when its constraint is true, a required node is non-empty, and the node satisfies the applicable schema definitions. That equivalence has no before and no after."@en .
+
+xforms:EbR11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-3-the-xforms-revalidate-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RevalidateEvent; carrier: none; class: Transition; claim: marked invalid. When a node changes from valid to invalid, revalidation marks xforms-invalid and unmarks xforms-valid. Two machine rows already name this event: xforms:EbA09Abstract xforms:EbA10Abstract."@en .
+
+xforms:EbR12 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-validity" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#RefreshEvent; carrier: none; class: Undetermined; claim: unresolved. Refresh dispatches the marked notification events, and the edition does not specify an ordering among them."@en .
+
+xforms:EbR13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-3-the-xforms-value-changed-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ValueChangedEvent; carrier: none; class: Undetermined; claim: unresolved. For incremental processing the edition does not define how often value-changed notifications fire."@en .
+
+xforms:EbR14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-6-the-xforms-next-and-xforms-previous-events" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#NextEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Undetermined; claim: unresolved. Navigation past the last control, or before the first, is undefined. A processor may cycle, drop focus, or do something else."@en .
+
+xforms:EbR15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-7-the-xforms-focus-event" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:RepeatIndex ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#FocusEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#RepeatIndex; class: Undetermined; claim: unresolved. Moving focus into a repeat may change one or more repeat indexes. The edition does not require a single new index."@en .
+
+xforms:EbR16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-8-the-xforms-help-and-xforms-hint-events" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#HelpEvent; carrier: none; class: Undetermined; claim: unresolved. When no help or hint child is supplied, a user agent may show a default message and is not required to."@en .
+
+xforms:EbR17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-1-for-input-secret-textarea-range-or-upload-controls" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. With incremental true, the value-change sequence may start at implementation-dependent intervals. Without incremental, no events are required and no order is defined."@en .
+
+xforms:EbR18 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-7-sequence-value-change" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Inside refresh, the order of the value-changed, validity, relevance, required, readonly, and range notifications is not defined. Further deferred updates are whatever later requests require."@en .
+
+xforms:EbR19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-7-resolving-id-references-in-xforms" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: terminated with no effect. A null id reference terminates dispatch, send, setfocus, setindex, toggle, and a submit control, with no effect. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR20 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-7-1-references-to-elements-within-a-repeat-element" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order. Repeat ancestors are partitioned into those shared with the source and those that are not. The repeats co-exist. The index walk is not a phase of one event."@en .
+
+xforms:EbR21 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-7-2-references-to-elements-within-a-bind-element" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xforms:Bind ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Bind; class: Shape; claim: order. Nested bind objects co-exist. The search either finds the bind built in the same context or yields null. That search does not replace a value."@en .
+
+xforms:EbR22 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-8-dom-interface-for-access-to-instance-data" ;
+    ebcov:clauseNumber "4-8-1-the-getinstancedocument-method" ;
+    ebcov:clauseNumber "4-8-2-the-rebuild-method" ;
+    ebcov:clauseNumber "4-8-3-the-recalculate-method" ;
+    ebcov:clauseNumber "4-8-4-the-revalidate-method" ;
+    ebcov:clauseNumber "4-8-5-the-refresh-method" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dom#. The DOM methods return a DOM document or signal rebuild, recalculate, revalidate, and refresh. This closure does not import the DOM ontology. The four signalled completions are the interaction machines."@en .
+
+xforms:EbR23 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-9-feature-string-for-the-hasfeature-method-call" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dom#. The hasFeature string org.w3c.xforms.dom version 1.0 is a DOM implementation query. This closure does not import the DOM ontology."@en .
+
+xforms:EbR24 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-xforms-actions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: child actions in document order. An action element invokes its child actions in document order. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract. The deferred-update finish records the handler boundary."@en .
+
+xforms:EbR25 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-2-the-setvalue-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Transition; claim: value written. setvalue stores a string into the selected node when the binding selects a simple node that is not readonly, and it raises the recalculate, revalidate, and refresh deferred flags. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR26 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-2-the-setvalue-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Undetermined; claim: unresolved. setvalue on a namespace node, a processing instruction, or a comment is implementation dependent."@en .
+
+xforms:EbR27 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-3-the-insert-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Transition; claim: nodes inserted. insert clones the origin nodes into the insert location and raises all four deferred-update flags, then the insert notification follows. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract. The notification is the insert-event machine."@en .
+
+xforms:EbR28 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-4-the-delete-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Transition; claim: nodes deleted. delete removes the selected nodes and raises all four deferred-update flags, then the delete notification follows. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR29 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-5-the-setindex-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:RepeatIndex ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xforms#RepeatIndex; class: Transition; claim: index updated. setindex writes the repeat index when the value is in range, and otherwise leaves the index unchanged. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract. The out-of-range notifications are the scroll machines."@en .
+
+xforms:EbR30 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-6-the-toggle-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:Case ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Case; class: Transition; claim: case selected. toggle selects the identified case and deselects the previously selected case of that switch. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR31 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-7-the-setfocus-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:FormControl ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xforms#FormControl; class: Transition; claim: focus requested. setfocus dispatches xforms-focus to the identified control. A missing target ends the action with no effect. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR32 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-8-the-dispatch-element" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: event dispatched. dispatch sends the named event to the identified target. A missing target ends the action with no effect. A delay postpones the dispatch. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR33 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-9-the-rebuild-element" ;
+    ebcov:clauseNumber "10-10-the-recalculate-element" ;
+    ebcov:clauseNumber "10-11-the-revalidate-element" ;
+    ebcov:clauseNumber "10-12-the-refresh-element" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: immediate update. The rebuild, recalculate, revalidate, and refresh actions perform that operation immediately and clear the matching deferred flag. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR34 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-13-the-reset-element" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: reset dispatched. The reset action dispatches xforms-reset to the model. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract. The restoration is the reset machine."@en .
+
+xforms:EbR35 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-14-the-load-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:HostDocument ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xforms#HostDocument; class: Transition; claim: document replaced or new presentation. load with show replace replaces the current document, and load with show new opens another presentation. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR36 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-15-the-send-element" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:Submission ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Submission; class: Transition; claim: submit dispatched. send dispatches xforms-submit to the identified submission. A missing target ends the action with no effect. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR37 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-16-the-message-element" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: message shown. message displays its content at the given level. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR38 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-17-conditional-execution-of-xforms-actions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: performed only when if is true. An action runs only when its if expression is true, and a false if omits that action and its children. Two machine rows already name action execution: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR39 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-18-iteration-of-xforms-actions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ActionExecution; carrier: none; class: Transition; claim: variant rejected. while repeats the action until its expression is false. Convergence of that loop needs a variant, which this family's translator rejects. One iteration is still an action execution, and two machine rows already name that event: xforms:EbA49Abstract xforms:EbA50Abstract."@en .
+
+xforms:EbR40 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-19-actions-from-other-modules" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xhtmlmod#. Actions from other host-language modules are outside this closure. The host module cited here is XHTML modularization, which this ontology does not import."@en .
+
+xforms:EbR41 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-9-1-the-get-submission-method" ;
+    ebcov:clauseNumber "11-9-2-the-post-multipart-post-form-data-post-and-urlencoded-post-submission-methods" ;
+    ebcov:clauseNumber "11-9-3-the-put-submission-method" ;
+    ebcov:clauseNumber "11-9-4-the-delete-submission-method" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xforms:Submission ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#Submission; class: Classification; claim: enumeration. get, post, multipart-post, form-data-post, urlencoded-post, put, and delete are the closed submission methods already named on the submission element. The method does not become a second run."@en .
+
+xforms:EbR42 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-9-5-serialization-as-application-xml" ;
+    ebcov:clauseNumber "11-9-6-serialization-as-multipart-related" ;
+    ebcov:clauseNumber "11-9-7-serialization-as-multipart-form-data" ;
+    ebcov:clauseNumber "11-9-8-serialization-as-application-x-www-form-urlencoded" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitSerializeEvent; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlmedia#. The serialization rules produce an application/xml, multipart/related, multipart/form-data, or urlencoded body. This closure does not import the XML media-type ontology. Which string is used is the serialize machines: xforms:EbA45Abstract xforms:EbA46Abstract."@en .
+
+xforms:EbR43 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-10-replacing-data-with-the-submission-response" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:InstanceData ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#InstanceData; class: Transition; claim: instance replaced. A successful instance or text replacement writes the response into the target. Two machine rows already name xforms-submit: xforms:EbA43Abstract xforms:EbA44Abstract. Completion of that success is the submit-done machine."@en .
+
+xforms:EbR44 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-the-xforms-submit-event" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xforms:HostDocument ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: https://hiltonroscoe.com/ns/gufo/xforms#HostDocument; class: Undetermined; claim: unresolved. For replace all on success, xforms-submit-done may be dispatched and the document is replaced. For replace all on an error response, the processor either shows an implementation-specific error or dispatches xforms-submit-error. Other replace values are not defined."@en .
+
+xforms:EbR45 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-11-3-soap-http-binding" ;
+    ebcov:clauseNumber "11-11-4-handling-the-soap-response" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#. A SOAP submission sends and receives a SOAP envelope. This closure does not import the SOAP ontology."@en .
+
+xforms:EbR46 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-6-the-submission-resource" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#SubmitEvent; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uri#. The submission resource is a URI. This closure does not import the URI ontology. A missing resource is the no-resource guard on the submit-error indication."@en .
+
+xforms:EbR47 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-5-2-the-xforms-compute-exception-event" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xforms#ComputeExceptionEvent; carrier: none; class: Undetermined; claim: unresolved. The error-message context string is implementation specific, so the message text has no single after-state. The halt is the compute-exception machine."@en .
+
+xforms:EbR48 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-6-3-for-select-or-select1-controls" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. With incremental false, a selection change follows the selection sequence and does not require the value-change sequence. With incremental true, the value-change sequence may follow. The edition does not pick one combined after-state for every selection."@en .

@@ -1,0 +1,52 @@
+machine SubmitDone_flag
+
+refines SubmitDone
+
+sees SubmitDoneCtx
+
+variables
+  phase
+  inProgress
+  afterSerialize
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+  @typing_afterSerialize afterSerialize∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=completed⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ started
+  @init_inProgress inProgress ≔ TRUE
+  @init_afterSerialize afterSerialize ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event completeSubmit
+  refines completeSubmit
+  where
+  @grd1 phase=started
+  @grd2 inProgress=TRUE
+  then
+  @act1 phase ≔ completed
+  @act2 inProgress ≔ FALSE
+  @act3 done ≔ TRUE
+  end
+
+  event completeAfterSerialize
+  refines completeSubmit
+  where
+  @grd1 phase=started
+  @grd2 inProgress=TRUE
+  @grd3 afterSerialize=TRUE
+  then
+  @act1 phase ≔ completed
+  @act2 inProgress ≔ FALSE
+  @act3 done ≔ TRUE
+  end
+
+end

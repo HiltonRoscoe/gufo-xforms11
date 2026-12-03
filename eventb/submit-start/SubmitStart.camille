@@ -1,0 +1,29 @@
+machine SubmitStart
+
+sees SubmitStartCtx
+
+variables
+  phase
+  inProgress
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_inProgress inProgress ≔ FALSE
+  end
+
+  event startSubmit
+  where
+  @grd1 phase=idle
+  @grd2 inProgress=FALSE
+  then
+  @act1 phase ≔ started
+  @act2 inProgress ≔ TRUE
+  end
+
+end

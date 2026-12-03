@@ -1,0 +1,13 @@
+context ComputeExceptionCtx
+
+sets
+  Phase
+
+constants
+  live
+  halted
+
+axioms
+  @phases partition(Phase,{live},{halted})
+
+end

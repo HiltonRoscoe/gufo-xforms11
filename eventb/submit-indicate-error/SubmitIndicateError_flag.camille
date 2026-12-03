@@ -1,0 +1,136 @@
+machine SubmitIndicateError_flag
+
+refines SubmitIndicateError
+
+sees SubmitIndicateErrorCtx
+
+variables
+  phase
+  inProgress
+  noData
+  pruned
+  invalidData
+  noResource
+  parseFailed
+  targetBad
+  mediaRejected
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_inProgress inProgress∈BOOL
+  @typing_noData noData∈BOOL
+  @typing_pruned pruned∈BOOL
+  @typing_invalidData invalidData∈BOOL
+  @typing_noResource noResource∈BOOL
+  @typing_parseFailed parseFailed∈BOOL
+  @typing_targetBad targetBad∈BOOL
+  @typing_mediaRejected mediaRejected∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=indicated⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ attempt
+  @init_inProgress inProgress ≔ TRUE
+  @init_noData noData ≔ TRUE
+  @init_pruned pruned ≔ TRUE
+  @init_invalidData invalidData ≔ TRUE
+  @init_noResource noResource ≔ TRUE
+  @init_parseFailed parseFailed ≔ TRUE
+  @init_targetBad targetBad ≔ TRUE
+  @init_mediaRejected mediaRejected ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event indicateError
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateInProgress
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 inProgress=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateNoData
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 noData=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicatePruned
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 pruned=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateInvalid
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 invalidData=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateNoResource
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 noResource=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateParse
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 parseFailed=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateTarget
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 targetBad=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+  event indicateMedia
+  refines indicateError
+  where
+  @grd1 phase=attempt
+  @grd2 mediaRejected=TRUE
+  then
+  @act1 phase ≔ indicated
+  @act2 done ≔ TRUE
+  end
+
+end

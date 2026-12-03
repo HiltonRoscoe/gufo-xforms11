@@ -1,0 +1,36 @@
+machine DeselectEvent_flag
+
+refines DeselectEvent
+
+sees DeselectEventCtx
+
+variables
+  phase
+  becameDeselected
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_becameDeselected becameDeselected∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_becameDeselected becameDeselected ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchDeselect
+  refines dispatchDeselect
+  where
+  @grd1 phase=pending
+  @grd2 becameDeselected=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

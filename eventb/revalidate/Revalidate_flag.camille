@@ -1,0 +1,58 @@
+machine Revalidate_flag
+
+refines Revalidate
+
+sees RevalidateCtx
+
+variables
+  phase
+  sequenced
+  deferred
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_sequenced sequenced∈BOOL
+  @typing_deferred deferred∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=checked⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  @init_sequenced sequenced ≔ TRUE
+  @init_deferred deferred ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event revalidate
+  refines revalidate
+  where
+  @grd1 phase=due
+  then
+  @act1 phase ≔ checked
+  @act2 done ≔ TRUE
+  end
+
+  event revalidateInSequence
+  refines revalidate
+  where
+  @grd1 phase=due
+  @grd2 sequenced=TRUE
+  then
+  @act1 phase ≔ checked
+  @act2 done ≔ TRUE
+  end
+
+  event revalidateDeferred
+  refines revalidate
+  where
+  @grd1 phase=due
+  @grd2 deferred=TRUE
+  then
+  @act1 phase ≔ checked
+  @act2 done ≔ TRUE
+  end
+
+end

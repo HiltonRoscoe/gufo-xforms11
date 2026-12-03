@@ -1,0 +1,13 @@
+context OutputErrorCtx
+
+sets
+  Phase
+
+constants
+  failed
+  notified
+
+axioms
+  @phases partition(Phase,{failed},{notified})
+
+end

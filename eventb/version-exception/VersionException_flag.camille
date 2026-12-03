@@ -1,0 +1,32 @@
+machine VersionException_flag
+
+refines VersionException
+
+sees VersionExceptionCtx
+
+variables
+  phase
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_done done∈BOOL
+  @glue phase=halted⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ starting
+  @init_done done ≔ FALSE
+  end
+
+  event haltVersion
+  refines haltVersion
+  where
+  @grd1 phase=starting
+  then
+  @act1 phase ≔ halted
+  @act2 done ≔ TRUE
+  end
+
+end

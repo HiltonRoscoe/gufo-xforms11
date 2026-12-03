@@ -1,0 +1,13 @@
+context ModelConstructDoneUiCtx
+
+sets
+  Phase
+
+constants
+  pending
+  created
+
+axioms
+  @phases partition(Phase,{pending},{created})
+
+end

@@ -1,0 +1,13 @@
+context ModelConstructDoneCtx
+
+sets
+  Phase
+
+constants
+  modelsReady
+  dispatched
+
+axioms
+  @phases partition(Phase,{modelsReady},{dispatched})
+
+end

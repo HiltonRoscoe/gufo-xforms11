@@ -1,0 +1,13 @@
+context RevalidateMarkValidCtx
+
+sets
+  Phase
+
+constants
+  changed
+  marked
+
+axioms
+  @phases partition(Phase,{changed},{marked})
+
+end

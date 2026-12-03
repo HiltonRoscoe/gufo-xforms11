@@ -1,0 +1,28 @@
+machine DomFocusOut
+
+sees DomFocusOutCtx
+
+variables
+  phase
+  lost
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_lost lost∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_lost lost ≔ TRUE
+  end
+
+  event dispatchFocusOut
+  where
+  @grd1 phase=pending
+  @grd2 lost=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

@@ -3,7 +3,7 @@
 # bridged as a sibling checkout. Refs are tags or SHAs; never branches.
 # Bumped only via cascade PRs (dep-updated).
 gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3
-gufo-harness=56e542d3e188f9cc96c2591f2ba8a86360cf2f1b
+gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9
 gufo-markup=9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5
 gufo-citation=86932e75c598a6fb8d0998c6cad8c98d72f4bdb5
 gufo-xpath1.0=c05c36f2f9e266d8757be2c372beb17bfe51c11c

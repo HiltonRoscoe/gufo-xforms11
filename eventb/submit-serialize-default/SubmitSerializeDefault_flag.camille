@@ -1,0 +1,50 @@
+machine SubmitSerializeDefault_flag
+
+refines SubmitSerializeDefault
+
+sees SubmitSerializeDefaultCtx
+
+variables
+  phase
+  bodyEmpty
+  afterSubmit
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_bodyEmpty bodyEmpty∈BOOL
+  @typing_afterSubmit afterSubmit∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=defaulted⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ opened
+  @init_bodyEmpty bodyEmpty ≔ TRUE
+  @init_afterSubmit afterSubmit ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event useDefaultSerialization
+  refines useDefaultSerialization
+  where
+  @grd1 phase=opened
+  @grd2 bodyEmpty=TRUE
+  then
+  @act1 phase ≔ defaulted
+  @act2 done ≔ TRUE
+  end
+
+  event serializeAfterSubmit
+  refines useDefaultSerialization
+  where
+  @grd1 phase=opened
+  @grd2 bodyEmpty=TRUE
+  @grd3 afterSubmit=TRUE
+  then
+  @act1 phase ≔ defaulted
+  @act2 done ≔ TRUE
+  end
+
+end

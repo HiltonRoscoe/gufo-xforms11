@@ -1,0 +1,36 @@
+machine ModelConstructInstance_flag
+
+refines ModelConstructInstance
+
+sees ModelConstructInstanceCtx
+
+variables
+  phase
+  linkFailed
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_linkFailed linkFailed∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=built⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unbuilt
+  @init_linkFailed linkFailed ≔ FALSE
+  @init_done done ≔ FALSE
+  end
+
+  event buildInstance
+  refines buildInstance
+  where
+  @grd1 phase=unbuilt
+  @grd2 linkFailed=FALSE
+  then
+  @act1 phase ≔ built
+  @act2 done ≔ TRUE
+  end
+
+end

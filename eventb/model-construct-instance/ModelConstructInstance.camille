@@ -1,0 +1,28 @@
+machine ModelConstructInstance
+
+sees ModelConstructInstanceCtx
+
+variables
+  phase
+  linkFailed
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_linkFailed linkFailed∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unbuilt
+  @init_linkFailed linkFailed ≔ FALSE
+  end
+
+  event buildInstance
+  where
+  @grd1 phase=unbuilt
+  @grd2 linkFailed=FALSE
+  then
+  @act1 phase ≔ built
+  end
+
+end

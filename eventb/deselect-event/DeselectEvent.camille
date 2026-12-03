@@ -1,0 +1,28 @@
+machine DeselectEvent
+
+sees DeselectEventCtx
+
+variables
+  phase
+  becameDeselected
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_becameDeselected becameDeselected∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_becameDeselected becameDeselected ≔ TRUE
+  end
+
+  event dispatchDeselect
+  where
+  @grd1 phase=pending
+  @grd2 becameDeselected=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

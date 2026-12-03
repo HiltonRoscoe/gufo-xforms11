@@ -1,0 +1,13 @@
+context ActionEndCtx
+
+sets
+  Phase
+
+constants
+  executing
+  finished
+
+axioms
+  @phases partition(Phase,{executing},{finished})
+
+end

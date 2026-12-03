@@ -1,0 +1,13 @@
+context InsertEventCtx
+
+sets
+  Phase
+
+constants
+  pending
+  dispatched
+
+axioms
+  @phases partition(Phase,{pending},{dispatched})
+
+end

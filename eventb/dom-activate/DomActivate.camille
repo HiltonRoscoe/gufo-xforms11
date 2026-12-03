@@ -1,0 +1,28 @@
+machine DomActivate
+
+sees DomActivateCtx
+
+variables
+  phase
+  requested
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_requested requested∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_requested requested ≔ TRUE
+  end
+
+  event dispatchActivate
+  where
+  @grd1 phase=pending
+  @grd2 requested=TRUE
+  then
+  @act1 phase ≔ dispatched
+  end
+
+end

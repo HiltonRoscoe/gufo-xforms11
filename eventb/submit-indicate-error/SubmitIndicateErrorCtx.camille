@@ -1,0 +1,13 @@
+context SubmitIndicateErrorCtx
+
+sets
+  Phase
+
+constants
+  attempt
+  indicated
+
+axioms
+  @phases partition(Phase,{attempt},{indicated})
+
+end

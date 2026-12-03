@@ -1,0 +1,28 @@
+machine Rebuild
+
+sees RebuildCtx
+
+variables
+  phase
+  duplicateBind
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_duplicateBind duplicateBind∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  @init_duplicateBind duplicateBind ≔ FALSE
+  end
+
+  event rebuild
+  where
+  @grd1 phase=due
+  @grd2 duplicateBind=FALSE
+  then
+  @act1 phase ≔ rebuilt
+  end
+
+end

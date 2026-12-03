@@ -1,0 +1,28 @@
+machine Recalculate
+
+sees RecalculateCtx
+
+variables
+  phase
+  circular
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_circular circular∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ due
+  @init_circular circular ≔ FALSE
+  end
+
+  event recalculate
+  where
+  @grd1 phase=due
+  @grd2 circular=FALSE
+  then
+  @act1 phase ≔ matched
+  end
+
+end

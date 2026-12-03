@@ -1,0 +1,36 @@
+machine DomFocusIn_flag
+
+refines DomFocusIn
+
+sees DomFocusInCtx
+
+variables
+  phase
+  received
+  done
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_received received∈BOOL
+  @typing_done done∈BOOL
+  @glue phase=dispatched⇔done=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_received received ≔ TRUE
+  @init_done done ≔ FALSE
+  end
+
+  event dispatchFocusIn
+  refines dispatchFocusIn
+  where
+  @grd1 phase=pending
+  @grd2 received=TRUE
+  then
+  @act1 phase ≔ dispatched
+  @act2 done ≔ TRUE
+  end
+
+end

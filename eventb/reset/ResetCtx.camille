@@ -1,0 +1,13 @@
+context ResetCtx
+
+sets
+  Phase
+
+constants
+  due
+  restored
+
+axioms
+  @phases partition(Phase,{due},{restored})
+
+end

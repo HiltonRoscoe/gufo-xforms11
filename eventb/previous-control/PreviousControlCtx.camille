@@ -1,0 +1,13 @@
+context PreviousControlCtx
+
+sets
+  Phase
+
+constants
+  placed
+  moved
+
+axioms
+  @phases partition(Phase,{placed},{moved})
+
+end
